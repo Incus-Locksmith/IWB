@@ -191,19 +191,15 @@ const product = {'@context':'https://schema.org','@type':'Product',name:'I Will 
 .inside-look .approved-feature .approved-book-base{width:100%;height:100%;aspect-ratio:1600/1130;object-fit:contain}
 .inside-look .approved-feature .approved-book-centre-page{
  position:absolute;z-index:2;display:block;
- left:29.55%;top:14.6%;width:39.3%;height:77.4%;
+ left:29.55%;top:7.5%;width:39.3%;height:84.5%;
  aspect-ratio:auto;object-fit:fill;max-height:none;
  border:0;border-radius:0;box-shadow:none;background:#fff;
 }
 .inside-look .approved-feature .approved-book-centre-page[hidden]{display:none}
 @media(max-width:600px){.inside-look .approved-feature .approved-book-centre-page{left:29.55%;top:14.6%;width:39.3%;height:77.4%}}
 
-/* When a visitor selects a page, hide the original artwork above the replacement.
-   Keep the surrounding real white coil and the paper's original edges visible. */
-.inside-look .approved-book-interactive.has-selected-page::before{
- content:"";position:absolute;z-index:2;background:#fff;
- left:29.55%;top:7.5%;width:39.3%;height:10.5%;pointer-events:none;
-}
+/* Selected artwork now begins at the top of the real centre paper.
+   No white header mask is needed. */
 .inside-look .approved-feature .approved-book-centre-page{z-index:3}
 </style>
 <script is:inline>
