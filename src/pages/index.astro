@@ -148,6 +148,17 @@ import { indexable } from "../data/site.mjs";
 .inside-studio-visual img{display:block;width:100%;height:auto;box-shadow:0 20px 45px #3a443316}
 .inside-studio-action{text-align:center;margin-top:32px}
 @media(max-width:550px){.inside-studio-head{margin-bottom:20px}.inside-studio-visual img{width:100%}}
+
+/* Recreate the journal's white spiral binding around actual original page images. */
+.bound-spread{position:relative;display:block;isolation:isolate;height:clamp(330px,59vw,690px);max-width:1040px;margin-inline:auto;overflow:visible;text-decoration:none}
+.bound-sheet{position:absolute;display:block;width:46%;max-width:390px;background:#fff;padding:clamp(10px,1.8vw,20px);padding-left:clamp(26px,3.4vw,44px);border:1px solid #e7e5de;border-radius:5px 8px 8px 5px;box-shadow:12px 18px 35px rgba(46,51,43,.16);transform-origin:bottom center}
+.bound-sheet img{display:block;width:100%;height:auto;aspect-ratio:917/1286;object-fit:contain;background:#fff}
+.bound-sheet::before{content:"";position:absolute;z-index:2;top:3%;bottom:3%;left:-17px;width:40px;background-image:radial-gradient(ellipse 14px 7px at center,transparent 51%,#fafbf9 54%,#c6cbc8 67%,#f5f6f4 78%,transparent 81%);background-repeat:repeat-y;background-size:40px 30px;filter:drop-shadow(1px 1px 1px #9997);pointer-events:none}
+.bound-sheet-left{left:12%;top:11%;transform:rotate(-13deg);z-index:1}
+.bound-sheet-right{right:12%;top:10%;transform:rotate(12deg);z-index:2}
+.bound-sheet-front{left:50%;top:2%;transform:translateX(-50%);z-index:3}
+.bound-spread:hover .bound-sheet-front{box-shadow:15px 22px 45px rgba(46,51,43,.19)}
+@media(max-width:650px){.bound-spread{height:clamp(330px,88vw,510px)}.bound-sheet{width:59%;padding:8px;padding-left:27px}.bound-sheet-left{left:6%}.bound-sheet-right{right:6%}.bound-sheet::before{left:-13px;width:30px;background-size:30px 26px}}
 </style>
 </head>
 <body><a class="skip" href="#main">Skip to content</a>
@@ -174,8 +185,10 @@ import { indexable } from "../data/site.mjs";
         <h2>Every page has a purpose.</h2>
         <p>From reflection pages to moments of creativity, discover a little of what makes I Will Bloom different.</p>
       </div>
-      <a class="inside-studio-visual" href="/journal/#inside-pages" aria-label="Explore selected pages from inside I Will Bloom">
-        <img src="/assets/look-inside/three-pages.webp" width="1500" height="850" loading="lazy" alt="Three real I Will Bloom journal pages, beautifully arranged on a soft cream background" />
+      <a class="inside-studio-visual bound-spread" href="/journal/#inside-pages" aria-label="Explore selected pages from inside I Will Bloom">
+        <span class="bound-sheet bound-sheet-left"><img src="/assets/look-inside/wonder.webp" width="917" height="1286" loading="lazy" alt="Moments of Wonder story page"/></span>
+        <span class="bound-sheet bound-sheet-right"><img src="/assets/look-inside/art.webp" width="917" height="1286" loading="lazy" alt="Colour and Calm illustration page"/></span>
+        <span class="bound-sheet bound-sheet-front"><img src="/assets/look-inside/reflection.webp" width="917" height="1286" loading="lazy" alt="Daily reflection page from the original journal"/></span>
       </a>
       <p class="inside-studio-action"><a href="/journal/#inside-pages" class="btn ghost">Explore the pages inside →</a></p>
     </div>
