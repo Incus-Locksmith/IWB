@@ -88,6 +88,38 @@ import { indexable } from "../data/site.mjs";
   .hero-copy{width:100%}
   .hero h1{font-size:clamp(41px,10vw,53px)}
 }
+
+/* Hero refinement: shorter banner, correctly scaled portrait, seamless blend. */
+.hero{background:#f7efe3}
+.hero-inner{min-height:500px;padding-block:48px}
+.hero-photo{
+  inset:0 auto 0 auto;
+  left:auto;
+  right:calc(50% - 50vw);
+  width:min(64vw,900px);
+  height:100%;
+  transform:none;
+  z-index:0;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.55) 17%,#000 36%);
+  mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.55) 17%,#000 36%);
+}
+.hero-photo img{width:100%;height:100%;max-height:none;object-fit:cover;object-position:center 38%;border-radius:0}
+.hero::after{background:linear-gradient(90deg,#f7efe3 0%,rgba(247,239,227,.97) 25%,rgba(247,239,227,.76) 47%,rgba(247,239,227,.15) 74%,rgba(247,239,227,0) 100%)}
+.hero-copy{max-width:510px}
+.hero h1{font-size:clamp(43px,4.2vw,64px)}
+@media(max-width:850px){
+  .hero-inner{min-height:520px;padding-block:52px}
+  .hero-photo{right:calc(50% - 50vw);width:78vw}
+  .hero-photo img{max-height:none;object-position:center 38%}
+  .hero::after{background:linear-gradient(90deg,#f7efe3 0%,rgba(247,239,227,.96) 42%,rgba(247,239,227,.56) 74%,rgba(247,239,227,.20) 100%)}
+}
+@media(max-width:550px){
+  .hero-inner{min-height:540px;padding-block:44px}
+  .hero-photo{right:calc(50% - 50vw);width:100vw}
+  .hero-photo img{object-position:62% 35%}
+  .hero::after{background:linear-gradient(180deg,rgba(247,239,227,.90) 0%,rgba(247,239,227,.94) 67%,rgba(247,239,227,.70) 100%)}
+  .hero h1{font-size:clamp(39px,9vw,49px)}
+}
 </style>
 </head>
 <body><a class="skip" href="#main">Skip to content</a>
