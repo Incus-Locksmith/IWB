@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Checkout from '../components/Checkout.astro';
 const product = {'@context':'https://schema.org','@type':'Product',name:'I Will Bloom guided cancer support journal',description:'An A5 hardback spiral journal with guided reflection, quiet activities and everyday practical space.',image:'https://www.iwillbloom.com/assets/verified/journal-cover.webp',brand:{'@type':'Brand',name:'I Will Bloom'},sku:'iwb-journal',url:'https://www.iwillbloom.com/journal/',offers:{'@type':'Offer',price:'38.00',priceCurrency:'EUR',url:'https://www.iwillbloom.com/journal/'}};
 ---
-<Base title="I Will Bloom guided cancer support journal · €38" description="Discover the €38 I Will Bloom journal, its guided pages and thoughtful accompanying extras. For yourself or someone you love."><script type="application/ld+json" set:html={JSON.stringify(product)}/><section class="pageintro journal-intro"><p class="eyebrow">The journal · made with care</p><h1>Make room for every kind of day.</h1><p>A guided cancer support journal, with thoughtful extras — for yourself or someone you love.</p></section>
+<Base title="I Will Bloom guided cancer support journal · €38" description="Discover the €38 I Will Bloom journal, its guided pages and thoughtful accompanying extras. For yourself or someone you love."><script type="application/ld+json" set:html={JSON.stringify(product)}/><section class="pageintro journal-intro"><p class="eyebrow">The journal · made with care</p><h1><span>Make room for</span><span>every kind of day.</span></h1><p>A guided cancer support journal, with thoughtful extras — for yourself or someone you love.</p></section>
 <section class="section container split product-details journal-purchase">
   <div class="journal-purchase-media">
     <figure class="product-photo"><img src="/assets/verified/journal-cover.webp" width="1080" height="1350" alt="The I Will Bloom hardback journal with gold lettering and white spiral binding" fetchpriority="high"/></figure>
@@ -165,6 +165,7 @@ const product = {'@context':'https://schema.org','@type':'Product',name:'I Will 
 @media(max-width:780px){.journal-box .box-grid figure:first-child{grid-template-columns:1fr}.journal-box .box-grid figure:first-child img{height:auto;max-height:500px;object-fit:contain}.journal-box .box-grid figure:first-child figcaption{padding:24px}}
 @media(max-width:580px){.journal-box .box-grid{grid-template-columns:1fr;gap:17px}.journal-box .box-grid figure:first-child{grid-column:auto}.journal-box .box-grid figure img{height:auto;max-height:480px;object-fit:contain}.journal-box .box-grid figure figcaption{padding:19px 22px 24px}.journal-box{padding-top:45px;padding-bottom:60px}}
 @media(prefers-reduced-motion:reduce){.journal-box .box-grid figure img{transition:none}}
+.journal-intro h1 span{display:block}.journal-intro h1{max-width:860px;text-wrap:balance}@media(max-width:520px){.journal-intro h1{font-size:clamp(36px,10vw,47px)}}
 </style>
 <script is:inline>
 (() => {
