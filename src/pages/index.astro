@@ -178,6 +178,16 @@ import { indexable } from "../data/site.mjs";
 .product-gallery-detail{width:45%;background:#fffdf9;padding:8px 8px 4px}
 .product-gallery-detail img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#faf7f0}
 @media(max-width:450px){.product-gallery-detail{width:46%}}
+
+/* Three different original pages in the small product preview. 
+   Main editorial spread above uses reflection / wonder / art instead. */
+.product-gallery-detail.product-gallery-three{width:47%;max-width:290px;padding:10px 10px 4px;background:#fffdf9;overflow:visible}
+.glimpse-three-pages{position:relative;width:100%;aspect-ratio:4/3;background:#faf7f0;overflow:hidden}
+.glimpse-three-pages .glimpse-page{position:absolute;display:block;width:49%;height:auto;aspect-ratio:917/1286;object-fit:cover;object-position:top center;background:#fff;border:2px solid #fff;box-shadow:2px 4px 9px #383c3630}
+.glimpse-three-pages .glimpse-page-left{left:5%;top:12%;transform:rotate(-13deg);z-index:1}
+.glimpse-three-pages .glimpse-page-right{right:5%;top:13%;transform:rotate(13deg);z-index:2}
+.glimpse-three-pages .glimpse-page-front{left:50%;top:2%;transform:translateX(-50%);z-index:3;width:53%}
+@media(max-width:550px){.product-gallery-detail.product-gallery-three{width:48%;padding:6px 6px 3px}.glimpse-three-pages .glimpse-page{border-width:1px}}
 </style>
 </head>
 <body><a class="skip" href="#main">Skip to content</a>
@@ -189,7 +199,14 @@ import { indexable } from "../data/site.mjs";
   <section id="shop" class="section product"><div class="container purchase">
   <div class="product-gallery" aria-label="A closer look at I Will Bloom">
     <figure class="product-gallery-main"><img src="/assets/verified/iwb-journal-closeup.webp" loading="lazy" alt="The I Will Bloom journal held in hands, showing its cloud cover, gold lotus and white spiral binding"/></figure>
-    <figure class="product-gallery-detail"><img src="/assets/look-inside/approved-spiral-journal.webp" loading="lazy" alt="A studio presentation of three spiral-bound sample pages from inside I Will Bloom"/><figcaption>A glimpse inside</figcaption></figure>
+    <figure class="product-gallery-detail product-gallery-three" aria-label="Three additional sample pages: Ways you can support me, Colour and Calm, and five-finger breathing">
+      <div class="glimpse-three-pages">
+        <img class="glimpse-page glimpse-page-left" src="/assets/look-inside/support.webp" loading="lazy" alt="Ways you can support me — practical support page" />
+        <img class="glimpse-page glimpse-page-right" src="/assets/look-inside/colour.webp" loading="lazy" alt="Colour and Calm — original colouring page" />
+        <img class="glimpse-page glimpse-page-front" src="/assets/look-inside/breathing.webp" loading="lazy" alt="Five-finger breathing — gentle breathing exercise" />
+      </div>
+      <figcaption>A glimpse inside</figcaption>
+    </figure>
   </div>
   <div class="copy product-info"><div class="eyebrow">The journal</div><h2>A little more than a notebook.</h2>
   <p>Beautiful to hold, easy to make your own. An A5 hardback journal with guided reflections, creative activities and thoughtful practical pages.</p>
