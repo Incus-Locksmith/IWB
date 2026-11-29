@@ -1,0 +1,115 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Your journal order · checkout preview" description="Review the I Will Bloom journal and Bloom box, choose your delivery region, and see your full order total. Checkout demonstration only; payments are not active.">
+<section class="checkout-intro">
+  <div class="container">
+    <nav aria-label="Breadcrumb" class="checkout-crumb"><a href="/journal/">The Journal</a><span aria-hidden="true">/</span> Your order</nav>
+    <p class="eyebrow">I Will Bloom · a little space to bloom</p>
+    <h1>Nearly yours.</h1>
+    <p>Everything you need to review your journal order, all in one place.</p>
+    <div class="checkout-demo-banner" role="status"><strong>Checkout preview</strong> · Orders and payments are not active while business and tax arrangements are finalised.</div>
+  </div>
+</section>
+<section class="container checkout-layout" aria-label="Order checkout">
+ <div class="checkout-main">
+  <div class="checkout-step-head"><span>01</span><div><p class="eyebrow">Delivery</p><h2>Where shall we send it?</h2></div></div>
+  <fieldset class="delivery-choices" id="delivery-choices">
+   <legend>Choose delivery region</legend>
+   <label><input type="radio" name="region" value="eu" checked/><span><strong>European Union</strong><small>Delivery to EU member countries</small></span><b>€6.00</b></label>
+   <label><input type="radio" name="region" value="uk"/><span><strong>United Kingdom</strong><small>Delivery to the UK</small></span><b>€10.00</b></label>
+   <label><input type="radio" name="region" value="world"/><span><strong>Other destinations</strong><small>Subject to country availability and final shipping confirmation</small></span><b>€22.00*</b></label>
+  </fieldset>
+  <p class="checkout-caution" id="region-note">EU shipping configuration is prepared in Stripe. Availability and delivery times remain subject to final confirmation.</p>
+  <div class="checkout-step-head step-two"><span>02</span><div><p class="eyebrow">Shipping details</p><h2>Thoughtful delivery, without fuss.</h2></div></div>
+  <p class="checkout-shipping-intro">When checkout is activated, secure Stripe Checkout will collect your name, delivery address, email and phone number. These fields are shown for demonstration only.</p>
+  <div class="demo-fields" aria-label="Example of the details collected at checkout">
+   <div><label for="demo-name">Full name</label><input id="demo-name" placeholder="Collected at secure checkout" disabled /></div>
+   <div><label for="demo-email">Email address</label><input id="demo-email" placeholder="Collected at secure checkout" disabled /></div>
+   <div class="demo-wide"><label for="demo-address">Shipping address</label><input id="demo-address" placeholder="Collected at secure checkout" disabled /></div>
+   <div><label for="demo-postcode">Postcode</label><input id="demo-postcode" placeholder="Collected at secure checkout" disabled /></div>
+   <div><label for="demo-phone">Contact number</label><input id="demo-phone" placeholder="Collected at secure checkout" disabled /></div>
+  </div>
+  <div class="checkout-step-head step-two"><span>03</span><div><p class="eyebrow">Payment</p><h2>One final, secure step.</h2></div></div>
+  <p class="checkout-shipping-intro">When the shop opens, your order will continue to Stripe for secure payment. We never collect card information on this site.</p>
+  <button class="btn checkout-pay" type="button" disabled aria-describedby="checkout-disabled-note">Continue to secure payment →</button>
+  <p id="checkout-disabled-note" class="checkout-caution">Payments are disabled in this demonstration. Your order has not been submitted.</p>
+  <a href="/journal/" class="checkout-back">← Back to the journal</a>
+ </div>
+ <aside class="checkout-summary" aria-label="Order summary">
+  <p class="eyebrow">Your order</p>
+  <h2>One thoughtful gift.</h2>
+  <div class="checkout-product"><img src="/assets/verified/iwb-journal-closeup.webp" width="106" height="136" alt="I Will Bloom guided journal cover with gold lotus" loading="eager"/><div><h3>I Will Bloom Journal &amp; Bloom Box</h3><p>Guided journal and thoughtfully chosen extras</p><small>Quantity: 1</small></div></div>
+  <div class="checkout-totals"><div><span>Journal &amp; Bloom Box</span><span>€38.00</span></div><div><span id="checkout-shipping-label">EU standard delivery</span><span id="checkout-shipping-amount">€6.00</span></div><div class="checkout-final"><strong>Estimated total</strong><strong id="checkout-total" aria-live="polite">€44.00</strong></div></div>
+  <p class="checkout-tax">The displayed total is a planning estimate. Final tax, eligible delivery countries and shipping charges must be approved before orders open.</p>
+  <div class="checkout-whats"><h3>Inside your Bloom box</h3><p>The A5 hardback journal, a bookmark, retractable pen, colouring pencils, Bloom Markers, a gift card and Load Lighteners.</p></div>
+  <a class="checkout-policy" href="/delivery-returns/">Delivery &amp; returns information →</a>
+ </aside>
+</section>
+<section class="checkout-help"><div class="container"><p>Have a question before ordering?</p><a href="/contactiwb/">We're happy to help →</a></div></section>
+<script is:inline>
+  const rates = {
+    eu:{amount:6,label:"EU standard delivery",note:"EU shipping configuration is prepared in Stripe. Availability and delivery times remain subject to final confirmation."},
+    uk:{amount:10,label:"United Kingdom delivery",note:"UK postage is an estimate until customs, shipping arrangements and the Stripe checkout link are confirmed."},
+    world:{amount:22,label:"Other destinations",note:"* International postage is indicative only. Country availability, customs and actual delivery costs will be confirmed before the shop opens."}
+  };
+  const format = (n) => new Intl.NumberFormat("en-IE",{style:"currency",currency:"EUR"}).format(n);
+  const params = new URLSearchParams(location.search);
+  const initial = params.get("region");
+  const activeRadio = document.querySelector('input[name="region"][value="'+(rates[initial] ? initial : "eu")+'"]');
+  if(activeRadio) activeRadio.checked = true;
+  function renderSummary(){
+    const region = document.querySelector('input[name="region"]:checked')?.value || "eu";
+    const rate = rates[region];
+    document.getElementById("checkout-shipping-label").textContent=rate.label;
+    document.getElementById("checkout-shipping-amount").textContent=format(rate.amount);
+    document.getElementById("checkout-total").textContent=format(38+rate.amount);
+    document.getElementById("region-note").textContent=rate.note;
+    const url=new URL(location.href);url.searchParams.set("region",region);history.replaceState(null,"",url.pathname+url.search);
+  }
+  document.querySelectorAll('input[name="region"]').forEach(input=>input.addEventListener("change",renderSummary));
+  renderSummary();
+</script>
+<style>
+.checkout-intro{background:#f0eee5;padding:57px 0 54px;border-bottom:1px solid #e7e3d8}
+.checkout-crumb{display:flex;gap:12px;font-size:12px;color:#6b7567;margin-bottom:34px}.checkout-crumb a{text-underline-offset:4px}
+.checkout-intro h1,.checkout-step-head h2,.checkout-summary h2{font:400 clamp(38px,4.5vw,62px)/1.08 Forum,Georgia,serif;letter-spacing:-.035em;margin:10px 0 15px}
+.checkout-intro>div>p:not(.eyebrow){line-height:1.75;color:#667263;font-size:15px}
+.checkout-demo-banner{display:inline-block;background:#e4e9db;border:1px solid #c9d2c1;color:#43543e;padding:14px 18px;font-size:12px;line-height:1.7;margin-top:16px}
+.checkout-layout{display:grid;grid-template-columns:minmax(0,1.17fr) minmax(310px,.83fr);gap:clamp(35px,6vw,90px);align-items:start;padding-top:76px;padding-bottom:95px}
+.checkout-step-head{display:flex;align-items:center;gap:19px;margin-bottom:24px}.checkout-step-head>span{flex:0 0 auto;border:1px solid #c8d0bd;border-radius:50%;width:51px;height:51px;display:grid;place-items:center;font:25px Forum,serif;color:#9e875b}
+.checkout-step-head h2{font-size:clamp(31px,3vw,43px);margin:6px 0 0}.checkout-step-head .eyebrow{margin:0}
+.delivery-choices{padding:0;border:0;margin:0}.delivery-choices legend{font-size:13px;font-weight:700;margin-bottom:13px}
+.delivery-choices label{display:flex;align-items:center;gap:15px;background:#fffdf8;border:1px solid #dadfd1;padding:18px 20px;margin-bottom:9px;cursor:pointer}
+.delivery-choices label:has(input:checked){border-color:#8e9f82;background:#ecf0e6}
+.delivery-choices input{accent-color:#566e54;width:18px;height:18px;flex:0 0 auto}
+.delivery-choices label span{flex:1;min-width:0}.delivery-choices strong{display:block;font-size:14px;margin-bottom:5px}.delivery-choices small{display:block;font-size:12px;color:#69756a;line-height:1.5}.delivery-choices b{font-size:14px;font-weight:600;white-space:nowrap}
+.checkout-caution{font-size:12px;line-height:1.7;color:#737b6b;margin:15px 0 0}
+.step-two{margin-top:49px}
+.checkout-shipping-intro{font-size:14px;line-height:1.8;color:#647061;margin-bottom:24px}
+.demo-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.demo-fields>div{min-width:0}.demo-fields .demo-wide{grid-column:span 2}
+.demo-fields label{font-size:12px;font-weight:600;display:block;margin-bottom:8px}
+.demo-fields input{background:#f4f3ed;border:1px solid #deded3;padding:13px 12px;width:100%;font:12px 'Red Hat Display',sans-serif}
+.demo-fields input:disabled{color:#80867c;cursor:not-allowed}
+.checkout-pay{width:100%;opacity:.65;cursor:not-allowed}.checkout-back{display:inline-block;margin-top:23px;font-size:13px;text-underline-offset:4px}
+.checkout-summary{background:#f2f1e9;border:1px solid #e0dfd3;padding:clamp(24px,3vw,40px);position:sticky;top:115px}
+.checkout-summary h2{font-size:36px;margin:10px 0 25px}
+.checkout-product{display:grid;grid-template-columns:106px minmax(0,1fr);gap:18px;align-items:center;padding-bottom:25px;border-bottom:1px solid #d9dcce}
+.checkout-product img{width:106px;height:136px;object-fit:cover}
+.checkout-product h3{font:400 24px/1.18 Forum,Georgia,serif;margin:0 0 7px}
+.checkout-product p{font-size:12px;line-height:1.6;color:#6b7668;margin:0 0 9px}
+.checkout-product small{font-size:11px;color:#7b8276}
+.checkout-totals{padding-top:21px}.checkout-totals>div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;font-size:13px;color:#55624f}
+.checkout-totals .checkout-final{border-top:1px solid #cbd2c4;padding-top:22px;margin-top:13px;font-size:17px;color:#334134}
+.checkout-final strong:last-child{font:400 29px Forum,Georgia,serif;white-space:nowrap}
+.checkout-tax{font-size:11px;color:#717a6e;line-height:1.8;margin-top:15px}
+.checkout-whats{border-top:1px solid #d9dcce;margin-top:25px;padding-top:17px}
+.checkout-whats h3{font:400 26px Forum,Georgia,serif;margin:0 0 10px}
+.checkout-whats p{color:#627060;font-size:13px;line-height:1.75}
+.checkout-policy{font-size:12px;text-underline-offset:4px}
+.checkout-help{background:#e7ebde;padding:55px 0;text-align:center}.checkout-help p{font:400 32px Forum,Georgia,serif;margin:0 0 15px}.checkout-help a{font-size:13px;text-underline-offset:4px}
+@media(max-width:880px){.checkout-layout{grid-template-columns:1fr}.checkout-summary{position:static;order:-1}.checkout-layout{padding-top:45px;gap:45px}}
+@media(max-width:530px){.checkout-intro{padding:37px 0}.demo-fields{grid-template-columns:1fr}.demo-fields .demo-wide{grid-column:auto}.checkout-product{grid-template-columns:80px 1fr}.checkout-product img{width:80px;height:104px}.delivery-choices label{padding:15px 12px}}
+</style>
+</Base>
