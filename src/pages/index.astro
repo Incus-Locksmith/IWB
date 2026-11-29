@@ -120,6 +120,25 @@ import { indexable } from "../data/site.mjs";
   .hero::after{background:linear-gradient(180deg,rgba(247,239,227,.90) 0%,rgba(247,239,227,.94) 67%,rgba(247,239,227,.70) 100%)}
   .hero h1{font-size:clamp(39px,9vw,49px)}
 }
+
+/* Editorial product showcase: real photos, fewer blocks of repeated copy. */
+.product{background:#f4f0e6}
+.product .purchase{gap:clamp(34px,6vw,100px)}
+.product-gallery{position:relative;min-width:0;padding:10px 56px 58px 0}
+.product-gallery figure{margin:0}
+.product-gallery-main{background:#e7e8df;padding:clamp(12px,3vw,28px)}
+.product-gallery-main img{width:100%;height:auto;display:block;max-height:520px;object-fit:contain}
+.product-gallery-detail{position:absolute;bottom:0;right:0;width:40%;background:#fffdf9;padding:9px 9px 6px;box-shadow:0 14px 35px #31392f24;transform:rotate(3deg)}
+.product-gallery-detail img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center}
+.product-gallery-detail figcaption{font:italic 18px Forum,Georgia,serif;color:#596257;text-align:center;padding:8px 0 2px}
+.product-info h2{max-width:12ch}
+.product-info>p{max-width:43ch}
+.product-highlights{list-style:none;padding:0;margin:24px 0 20px;max-width:410px}
+.product-highlights li{padding:9px 0;border-bottom:1px solid #d8d7ca;font-size:14px;color:#4c584b}
+.product-highlights li::before{content:"✦";color:#a58b57;padding-right:10px}
+.product-info .price{margin:15px 0 20px}
+@media(max-width:850px){.product-gallery{max-width:560px;width:100%;margin-inline:auto}}
+@media(max-width:450px){.product-gallery{padding-right:35px;padding-bottom:35px}.product-gallery-detail{width:39%}.product-gallery-detail figcaption{font-size:14px}}
 </style>
 </head>
 <body><a class="skip" href="#main">Skip to content</a>
@@ -128,7 +147,17 @@ import { indexable } from "../data/site.mjs";
  <header><div class="nav"><a href="#home" class="logo"><img class="brand-lotus" src="/assets/verified/brand-lotus-approved.png" alt="" width="45" height="36"/> I WILL BLOOM</a><nav class="navlinks" aria-label="Main navigation"><a href="/journal/">The Journal</a><a href="/journal/#inside-pages">Inside the Pages</a><a href="/alettertoyou/">Our Story</a><a href="/bloom-library/">The Bloom Library</a></nav><a class="btn" href="#shop">Shop the journal →</a><details class="mobile-nav"><summary>Menu</summary><nav aria-label="Mobile navigation"><a href="/journal/">The Journal</a><a href="/alettertoyou/">Our Story</a><a href="/bloom-library/">Bloom Library</a><a href="/for-healthcare-pros/">Professionals</a><a href="/contactiwb/">Contact</a></nav></details></div></header>
  <main id="main">
   <section id="home" class="hero"><div class="container hero-inner"><div class="hero-copy"><div class="eyebrow">A guided cancer support journal</div><h1>Every thought deserves <em>somewhere gentle</em> to land.</h1><p>For the appointments, the unexpected emotions and everything that carries on in between. Thoughtful prompts, practical pages and creative moments, all in one beautifully made journal.</p><div class="actions"><a class="btn" href="/journal/#order">Shop the journal · €38</a><a class="text-link" href="/journal/#inside-pages">Look inside →</a></div></div><figure class="hero-photo"><img src="/assets/verified/hero-approved.webp" width="1122" height="1402" alt="Rachel holding the I Will Bloom guided journal in a sunlit garden" fetchpriority="high"/></figure></div></section>
-  <section id="shop" class="section product"><div class="container purchase"><figure class="product-photo"><img src="/assets/verified/journal-cover.webp" width="1080" height="1350" loading="lazy" alt="The physical I Will Bloom journal, held in one hand to show its size and spiral binding"/></figure><div class="copy"><h2>The I Will Bloom Journal</h2><p>An A5 hardback journal with a white spiral binding, guided pages and creative activities. Designed to use at your own pace, whether you’re writing a little or a lot.</p><div class="price">€38.00</div><a class="btn" href="/journal/#order">Shop the journal →</a><p><a href="/journal/" class="text-link">See what’s included →</a></p></div></div></section>
+  <section id="shop" class="section product"><div class="container purchase">
+  <div class="product-gallery" aria-label="A closer look at I Will Bloom">
+    <figure class="product-gallery-main"><img src="/assets/verified/journal-cover.webp" width="1080" height="1350" loading="lazy" alt="The I Will Bloom spiral-bound journal, showing its cloud cover and gold lotus"/></figure>
+    <figure class="product-gallery-detail"><img src="/assets/verified/daily-reflection.webp" loading="lazy" alt="An example of a daily reflection page inside I Will Bloom"/><figcaption>A glimpse inside</figcaption></figure>
+  </div>
+  <div class="copy product-info"><div class="eyebrow">The journal</div><h2>A little more than a notebook.</h2>
+  <p>Beautiful to hold, easy to make your own. An A5 hardback journal with guided reflections, creative activities and thoughtful practical pages.</p>
+  <ul class="product-highlights"><li>A5 hardback with spiral binding</li><li>Reflection and practical pages</li><li>Colour &amp; Calm and Moments of Wonder</li></ul>
+  <div class="price">€38.00</div><a class="btn" href="/journal/#order">Explore &amp; shop the journal →</a>
+  <p><a href="/journal/#inside-pages" class="text-link">Take a closer look inside →</a></p></div>
+</div></section>
   <section id="inside" class="section">
     <div class="container inside-layout">
       <div class="copy">
