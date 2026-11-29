@@ -35,9 +35,13 @@ const product = {'@context':'https://schema.org','@type':'Product',name:'I Will 
     </div>
     <div class="look-stage">
       <figure>
-        <a id="look-enlarge" class="look-bound-page" href="/assets/look-inside/reflection.webp" target="_blank" rel="noopener" aria-label="Open selected journal page at full size">
-          <img id="look-image" src="/assets/look-inside/reflection.webp" width="917" height="1286" loading="lazy" alt="Original I Will Bloom self check-in page" />
-        </a>
+        <div class="look-book-composition">
+          <span class="look-back-sheet look-back-left" aria-hidden="true"><img src="/assets/look-inside/wonder.webp" width="917" height="1286" loading="lazy" alt="" /></span>
+          <span class="look-back-sheet look-back-right" aria-hidden="true"><img src="/assets/look-inside/art.webp" width="917" height="1286" loading="lazy" alt="" /></span>
+          <a id="look-enlarge" class="look-bound-page" href="/assets/look-inside/reflection.webp" target="_blank" rel="noopener" aria-label="Open selected journal page at full size">
+            <img id="look-image" src="/assets/look-inside/reflection.webp" width="917" height="1286" loading="lazy" alt="Original I Will Bloom self check-in page" />
+          </a>
+        </div>
         <figcaption id="look-caption" aria-live="polite">A moment for me</figcaption>
       </figure>
       <p class="look-note">Selected pages for preview only. The full journal contains much more to discover.</p>
@@ -106,6 +110,22 @@ const product = {'@context':'https://schema.org','@type':'Product',name:'I Will 
 .look-stage figure a.look-bound-page img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:917/1286;object-fit:contain;background:#fff;box-shadow:none}
 .look-stage figure a.look-bound-page:focus-visible{outline:3px solid #967944;outline-offset:5px}
 @media(max-width:500px){.look-stage figure{padding:28px 19px 32px 28px}.look-stage figure a.look-bound-page{padding-left:31px}.look-stage figure a.look-bound-page::before{left:-15px;width:34px;background-size:34px 26px}}
+
+/* Approved composition: three overlapping A5 bound leaves, centre page dominant. */
+.inside-look .look-layout{grid-template-columns:minmax(0,1fr);gap:26px}
+.inside-look .look-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.inside-look .look-stage{width:100%}
+.inside-look .look-stage figure{background:#f7f3eb;padding:20px 0 30px;overflow:hidden}
+.inside-look .look-book-composition{position:relative;isolation:isolate;width:min(100%,1020px);height:clamp(460px,72vw,800px);margin:0 auto}
+.inside-look .look-book-composition .look-back-sheet,.inside-look .look-book-composition .look-bound-page{position:absolute;box-sizing:border-box;display:block;width:51%;margin:0;max-width:none;background:#fff;border-radius:5px 8px 8px 5px;border:1px solid #e7e6e0;padding:clamp(9px,1.4vw,17px) clamp(9px,1.4vw,17px) clamp(9px,1.4vw,17px) clamp(34px,3.5vw,49px);box-shadow:8px 15px 25px #383e3526,18px 26px 40px #383e3515;text-decoration:none}
+.inside-look .look-book-composition img{display:block;width:100%;height:auto;aspect-ratio:917/1286;max-height:none;object-fit:contain;box-shadow:none;background:#fff}
+.inside-look .look-book-composition .look-back-left{left:5%;top:8%;transform:rotate(-10deg);z-index:1}
+.inside-look .look-book-composition .look-back-right{right:5%;top:8%;transform:rotate(10deg);z-index:2}
+.inside-look .look-book-composition .look-bound-page{left:50%;top:1%;width:54%;transform:translateX(-50%);z-index:3}
+.inside-look .look-book-composition .look-back-sheet::before,.inside-look .look-book-composition .look-bound-page::before{content:"";pointer-events:none;position:absolute;z-index:4;left:-16px;top:15px;bottom:15px;width:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='23' viewBox='0 0 34 23'%3E%3Cpath d='M30 5 C21 -1 4 2 4 11.5 C4 20 21 22 30 12' fill='none' stroke='%23fdfdfb' stroke-width='3.8' stroke-linecap='round'/%3E%3Cpath d='M30 5 C21 -1 4 2 4 11.5 C4 20 21 22 30 12' fill='none' stroke='%23bcc3be' stroke-width='.9' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:repeat-y;background-size:34px 23px;filter:drop-shadow(1px 1px 1px #6664)}
+.inside-look .look-book-composition .look-bound-page:focus-visible{outline:3px solid #967944;outline-offset:5px}
+@media(max-width:700px){.inside-look .look-options{grid-template-columns:repeat(2,minmax(0,1fr))}.inside-look .look-book-composition{height:clamp(350px,92vw,620px)}.inside-look .look-book-composition .look-back-sheet,.inside-look .look-book-composition .look-bound-page{width:67%;padding:8px 8px 9px 28px}.inside-look .look-book-composition .look-bound-page{width:70%}.inside-look .look-book-composition .look-back-left{left:0;transform:rotate(-8deg)}.inside-look .look-book-composition .look-back-right{right:0;transform:rotate(8deg)}}
+@media(max-width:380px){.inside-look .look-options{grid-template-columns:1fr}.inside-look .look-book-composition{height:350px}}
 </style>
 <script is:inline>
 (() => {
