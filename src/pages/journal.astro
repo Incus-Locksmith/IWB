@@ -3,11 +3,26 @@ import Base from '../layouts/Base.astro';
 import Checkout from '../components/Checkout.astro';
 const product = {'@context':'https://schema.org','@type':'Product',name:'I Will Bloom guided cancer support journal',description:'An A5 hardback spiral journal with guided reflection, quiet activities and everyday practical space.',image:'https://www.iwillbloom.com/assets/verified/journal-cover.webp',brand:{'@type':'Brand',name:'I Will Bloom'},sku:'iwb-journal',url:'https://www.iwillbloom.com/journal/',offers:{'@type':'Offer',price:'38.00',priceCurrency:'EUR',url:'https://www.iwillbloom.com/journal/'}};
 ---
-<Base title="I Will Bloom guided cancer support journal · €38" description="Discover the €38 I Will Bloom journal, its guided pages and thoughtful accompanying extras. For yourself or someone you love."><script type="application/ld+json" set:html={JSON.stringify(product)}/><section class="pageintro"><p class="eyebrow">For yourself, or someone you love</p><h1>The I Will Bloom Journal</h1><p>Gentle structure for the thoughts, feelings and ordinary moments that belong to you.</p></section><section class="section container split product-details"><figure class="product-photo"><img src="/assets/verified/journal-cover.webp" width="1080" height="1350" alt="I Will Bloom journal showing the actual cloud cover, gold lettering and white spiral binding" fetchpriority="high"/></figure><div class="copy" id="order"><p class="eyebrow">A little space to begin</p><h2>Support for your mind — not just your schedule.</h2><p>A5 hardback with a white spiral binding. Guided reflection and everyday practical pages, with room to use the journal in your own way.</p><p class="price">€38.00</p><Checkout /><p><a href="/delivery-returns/">Delivery and returns</a></p></div></section><section class="container box-gallery"><p class="eyebrow">Thoughtful pieces, chosen with care</p><h2>Inside your Bloom box</h2><p>Alongside your journal: a bookmark, retractable pen, small colouring-pencil set, Bloom Markers, a thoughtful gift card and Load Lighteners.</p><div class="box-grid"><figure><a href="/assets/verified/bloom-box-open.webp" aria-label="View larger photo: Your Bloom box"><img src="/assets/verified/bloom-box-open.webp" width="1200" height="1600" loading="lazy" alt="Your Bloom box: The journal and its accompanying pieces, packed together with care."/></a><figcaption><h3>Your Bloom box</h3><p>The journal and its accompanying pieces, packed together with care.</p></figcaption></figure><figure><a href="/assets/verified/bloom-markers.webp" aria-label="View larger photo: Bloom Markers"><img src="/assets/verified/bloom-markers.webp" width="1200" height="1600" loading="lazy" alt="Bloom Markers: Small reminders to pause, reflect and notice a moment that matters."/></a><figcaption><h3>Bloom Markers</h3><p>Small reminders to pause, reflect and notice a moment that matters.</p></figcaption></figure><figure><a href="/assets/verified/bookmark.webp" aria-label="View larger photo: One page at a time"><img src="/assets/verified/bookmark.webp" width="1200" height="1600" loading="lazy" alt="One page at a time: A handmade bookmark to keep your place, whenever you return."/></a><figcaption><h3>One page at a time</h3><p>A handmade bookmark to keep your place, whenever you return.</p></figcaption></figure><figure><a href="/assets/verified/load-lighteners.webp" aria-label="View larger photo: Load Lighteners"><img src="/assets/verified/load-lighteners.webp" width="1200" height="1600" loading="lazy" alt="Load Lighteners: Practical suggestions to help you ask for the support you need."/></a><figcaption><h3>Load Lighteners</h3><p>Practical suggestions to help you ask for the support you need.</p></figcaption></figure><figure><a href="/assets/verified/colouring-pencils.webp" aria-label="View larger photo: Colour & Calm"><img src="/assets/verified/colouring-pencils.webp" width="1200" height="1600" loading="lazy" alt="Colour & Calm: A small set of colouring pencils for a quiet moment with the pages."/></a><figcaption><h3>Colour & Calm</h3><p>A small set of colouring pencils for a quiet moment with the pages.</p></figcaption></figure></div></section><section id="inside-pages" class="container inside-look section" aria-labelledby="inside-look-title">
+<Base title="I Will Bloom guided cancer support journal · €38" description="Discover the €38 I Will Bloom journal, its guided pages and thoughtful accompanying extras. For yourself or someone you love."><script type="application/ld+json" set:html={JSON.stringify(product)}/><section class="pageintro journal-intro"><p class="eyebrow">The journal · made with care</p><h1>Make room for every kind of day.</h1><p>A guided cancer support journal, with thoughtful extras — for yourself or someone you love.</p></section>
+<section class="section container split product-details journal-purchase">
+  <div class="journal-purchase-media">
+    <figure class="product-photo"><img src="/assets/verified/journal-cover.webp" width="1080" height="1350" alt="The I Will Bloom hardback journal with gold lettering and white spiral binding" fetchpriority="high"/></figure>
+    <p class="image-caption">The real I Will Bloom journal · A5 hardback</p>
+  </div>
+  <div class="copy journal-purchase-copy" id="order">
+    <p class="eyebrow">I Will Bloom · journal and gift box</p>
+    <h2>A thoughtful gift. A meaningful companion.</h2>
+    <p>Inside the spiral-bound journal you’ll find guided reflections, practical support pages, colouring activities and short stories for quieter moments.</p>
+    <ul class="journal-quickfacts"><li>A5 hardback journal with white spiral binding</li><li>See selected <a href="#inside-pages">pages from the journal</a></li><li>Includes a pen, bookmark, colouring pencils and thoughtful extras</li></ul>
+    <p class="journal-price-label">Journal and Bloom box</p><p class="price">€38.00</p>
+    <Checkout />
+    <p class="purchase-aftercare"><a href="/delivery-returns/">Delivery &amp; returns</a> · <a href="/contactiwb/">Ask a question</a></p>
+  </div>
+</section><section class="container box-gallery journal-box"><p class="eyebrow">More than the journal</p><h2>Unwrap your Bloom box.</h2><p>Alongside your journal: a bookmark, retractable pen, colouring pencils, Bloom Markers, a gift card and Load Lighteners. All chosen with care.</p><div class="box-grid"><figure><a href="/assets/verified/bloom-box-open.webp" aria-label="View larger photo: Your Bloom box"><img src="/assets/verified/bloom-box-open.webp" width="1200" height="1600" loading="lazy" alt="Your Bloom box: The journal and its accompanying pieces, packed together with care."/></a><figcaption><h3>Your Bloom box</h3><p>The journal and its accompanying pieces, packed together with care.</p></figcaption></figure><figure><a href="/assets/verified/bloom-markers.webp" aria-label="View larger photo: Bloom Markers"><img src="/assets/verified/bloom-markers.webp" width="1200" height="1600" loading="lazy" alt="Bloom Markers: Small reminders to pause, reflect and notice a moment that matters."/></a><figcaption><h3>Bloom Markers</h3><p>Small reminders to pause, reflect and notice a moment that matters.</p></figcaption></figure><figure><a href="/assets/verified/bookmark.webp" aria-label="View larger photo: One page at a time"><img src="/assets/verified/bookmark.webp" width="1200" height="1600" loading="lazy" alt="One page at a time: A handmade bookmark to keep your place, whenever you return."/></a><figcaption><h3>One page at a time</h3><p>A handmade bookmark to keep your place, whenever you return.</p></figcaption></figure><figure><a href="/assets/verified/load-lighteners.webp" aria-label="View larger photo: Load Lighteners"><img src="/assets/verified/load-lighteners.webp" width="1200" height="1600" loading="lazy" alt="Load Lighteners: Practical suggestions to help you ask for the support you need."/></a><figcaption><h3>Load Lighteners</h3><p>Practical suggestions to help you ask for the support you need.</p></figcaption></figure><figure><a href="/assets/verified/colouring-pencils.webp" aria-label="View larger photo: Colour & Calm"><img src="/assets/verified/colouring-pencils.webp" width="1200" height="1600" loading="lazy" alt="Colour & Calm: A small set of colouring pencils for a quiet moment with the pages."/></a><figcaption><h3>Colour & Calm</h3><p>A small set of colouring pencils for a quiet moment with the pages.</p></figcaption></figure></div></section><section id="inside-pages" class="container inside-look section" aria-labelledby="inside-look-title">
   <div class="inside-look-heading">
     <p class="eyebrow">Original pages · a little preview</p>
     <h2 id="inside-look-title">Take a closer look inside.</h2>
-    <p>Explore a few real pages from the printed journal. Each one is shown straight from the original artwork, not recreated with AI.</p>
+    <p>Choose a section to explore the real pages — from daily check-ins to illustrations and short stories.</p>
   </div>
   <div class="look-layout">
     <div class="look-options" role="group" aria-label="Choose a journal section">
@@ -28,7 +43,7 @@ const product = {'@context':'https://schema.org','@type':'Product',name:'I Will 
       <p class="look-note">Selected pages for preview only. The full journal contains much more to discover.</p>
     </div>
   </div>
-</section><section class="prose"><h2>A gift with space to be themselves</h2><p>A journal does not ask someone to explain their feelings or share what they write. Give it without a deadline or an expectation that it must be used every day.</p><p><a href="/bloom-library/a-gift-without-expectations/">Read about giving without expectations →</a></p><h2>Questions before choosing?</h2><p><a href="/contactiwb/">Contact Rachel</a> about the journal, gift enquiries or organisational purchases.</p></section>
+</section><section class="journal-gifting"><div class="container journal-gifting-inner"><div><p class="eyebrow">A gift without expectations</p><h2>Sometimes it’s enough to say, “I’m thinking of you.”</h2><p>For someone navigating cancer, a thoughtful gift can mean a great deal. The journal is theirs to use in their own way, whenever they choose.</p><a href="/bloom-library/a-gift-without-expectations/">A note on giving thoughtfully →</a></div><div class="journal-gifting-action"><p>Questions about the journal, delivery or gifting?</p><a class="btn ghost" href="/contactiwb/">Get in touch →</a></div></div></section>
 <style is:global>
 .inside-look{padding-top:70px;padding-bottom:90px}
 .inside-look-heading{text-align:center;margin:0 auto 44px;max-width:720px}
@@ -49,6 +64,40 @@ const product = {'@context':'https://schema.org','@type':'Product',name:'I Will 
 @media(max-width:780px){.look-layout{grid-template-columns:1fr}.look-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.look-stage img{max-height:520px}.inside-look{padding-top:50px}}
 @media(max-width:470px){.look-options button{font-size:17px;padding:11px}.look-options button small{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.look-options button{transition:none}}
+
+/* A more intentional, product-led journal page. */
+.journal-intro{padding:45px 28px 42px;background:#f1f0e7}
+.journal-intro h1{max-width:800px;margin:10px auto 12px}
+.journal-intro p:last-child{margin:0 auto;color:#536150}
+.journal-purchase{gap:clamp(32px,5vw,90px);align-items:start;padding-top:65px;padding-bottom:75px}
+.journal-purchase-media{min-width:0}
+.journal-purchase-media .product-photo{background:#e9e9dd;padding:clamp(18px,3vw,34px)}
+.journal-purchase-media .product-photo img{max-height:630px}
+.image-caption{font-size:12px;color:#687365;margin:11px 0;text-align:center}
+.journal-purchase-copy{padding-top:18px}
+.journal-purchase-copy h2{font-size:clamp(33px,3.4vw,47px);margin:13px 0 17px}
+.journal-purchase-copy>p:not(.price){line-height:1.75}
+.journal-quickfacts{padding:16px 0 14px;margin:22px 0 0;list-style:none;border-top:1px solid #dcded3;border-bottom:1px solid #dcded3}
+.journal-quickfacts li{padding:7px 0 7px 24px;position:relative;font-size:13px;line-height:1.55;color:#4b5848}
+.journal-quickfacts li::before{content:"✦";position:absolute;left:0;color:#9c855d}
+.journal-price-label{font-size:12px;letter-spacing:.03em;color:#647060;margin:21px 0 0}
+.journal-purchase-copy .price{margin:0 0 19px;font-size:44px}
+.purchase-aftercare{font-size:13px;margin-top:19px}
+.purchase-aftercare a,.journal-quickfacts a{text-underline-offset:3px}
+.journal-box{padding-top:40px;padding-bottom:70px;border-top:1px solid #e2e2d7}
+.journal-box .box-grid{gap:18px}
+.journal-box .box-grid figure{border:0;background:#f5f2e9}
+.journal-box .box-grid img{height:265px}
+.journal-box .box-grid figcaption{padding:16px 18px 20px}
+.journal-box .box-grid h3{font-size:25px}
+.journal-gifting{background:#e9ecdf;padding:65px 0}
+.journal-gifting-inner{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(220px,.6fr);gap:60px;align-items:center}
+.journal-gifting h2{font:400 clamp(32px,3.7vw,49px)/1.15 Forum,Georgia,serif;max-width:650px;margin:10px 0 16px}
+.journal-gifting p{line-height:1.8;color:#536150}
+.journal-gifting a{text-underline-offset:4px}
+.journal-gifting-action{border-left:1px solid #c4cabd;padding-left:30px}
+@media(max-width:850px){.journal-purchase{padding-top:45px}.journal-purchase-media .product-photo img{max-height:490px}.journal-gifting-inner{grid-template-columns:1fr;gap:25px}.journal-gifting-action{border:0;border-top:1px solid #c4cabd;padding:16px 0 0}}
+@media(max-width:520px){.journal-box .box-grid img{height:auto;max-height:420px}.journal-intro{padding:33px 20px}.journal-purchase-copy{padding-top:0}}
 </style>
 <script is:inline>
 (() => {
