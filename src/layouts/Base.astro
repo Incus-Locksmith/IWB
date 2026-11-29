@@ -1,9 +1,21 @@
 ---
-import { indexable } from "../data/site.mjs";
+import { indexable, site } from "../data/site.mjs";
 interface Props { title: string; description: string; }
 const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site).toString();
+const noindex = !indexable || ["/checkout/", "/paypal-return/", "/order-received/"].includes(Astro.url.pathname);
+const brand = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": site + "/#organization",
+  name: "I Will Bloom",
+  url: site + "/",
+  logo: site + "/assets/verified/lotus.png",
+  description: "I Will Bloom creates a non-medical guided cancer support journal designed from lived experience, for reflection, practical support and quieter moments.",
+  sameAs: ["https://www.facebook.com/iwillbloomjournal", "https://www.instagram.com/iwillbloomjournal/", "https://www.tiktok.com/@iwillbloomjournal"]
+};
 ---
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="referrer" content="no-referrer"/><meta name="viewport" content="width=device-width, initial-scale=1"/>{(!indexable || ["/paypal-return/", "/order-received/"].includes(Astro.url.pathname)) && <meta name="robots" content="noindex,nofollow"/>}<title>{title} | I Will Bloom</title><meta name="description" content={description}/><link rel="canonical" href={new URL(Astro.url.pathname, 'https://www.iwillbloom.com')}/><meta name="theme-color" content="#b4b9a3"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Red+Hat+Display:wght@400;500;600;700&display=swap"/><style is:global>
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="referrer" content="no-referrer"/><meta name="viewport" content="width=device-width, initial-scale=1"/>{noindex && <meta name="robots" content="noindex,nofollow"/>}<title>{title} | I Will Bloom</title><meta name="description" content={description}/><link rel="canonical" href={canonical}/><meta property="og:type" content="website"/><meta property="og:site_name" content="I Will Bloom"/><meta property="og:title" content={title + " | I Will Bloom"}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:image" content={site + "/assets/verified/iwb-journal-closeup.webp"}/><meta property="og:image:alt" content="I Will Bloom guided cancer support journal"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={title + " | I Will Bloom"}/><meta name="twitter:description" content={description}/><meta name="twitter:image" content={site + "/assets/verified/iwb-journal-closeup.webp"}/><script type="application/ld+json" set:html={JSON.stringify(brand)}/><meta name="theme-color" content="#b4b9a3"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Red+Hat+Display:wght@400;500;600;700&display=swap"/><style is:global>
     h1,h2,h3,.quote{letter-spacing:-.025em}
 
 [hidden]{display:none!important}
