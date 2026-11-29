@@ -161,6 +161,10 @@ import { indexable } from "../data/site.mjs";
 .bound-spread:hover .bound-sheet-front{box-shadow:1px 2px 0 #f5f3ef,16px 22px 26px #534b4229,19px 30px 50px #534b4218}
 @media(max-width:700px){.inside-studio-visual.bound-spread{height:clamp(340px,89vw,580px)}.bound-spread .bound-sheet{width:65%;padding:9px 9px 10px 30px}.bound-spread .bound-sheet-front{width:68%}.bound-spread .bound-sheet-left{left:0;top:7%;transform:rotate(-8deg)}.bound-spread .bound-sheet-right{right:0;top:7%;transform:rotate(8deg)}.bound-spread .bound-sheet::before{left:-15px;width:34px;background-size:34px 26px}}
 @media(prefers-reduced-motion:reduce){.bound-spread .bound-sheet{transition:none}}
+
+/* Exact approved studio mockup, not a reconstructed CSS book. */
+.inside-studio-visual.approved-mockup{display:block;width:min(100%,1050px);height:auto;margin:0 auto}
+.inside-studio-visual.approved-mockup img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;border:0;box-shadow:none}
 </style>
 </head>
 <body><a class="skip" href="#main">Skip to content</a>
@@ -187,10 +191,8 @@ import { indexable } from "../data/site.mjs";
         <h2>Every page has a purpose.</h2>
         <p>From reflection pages to moments of creativity, discover a little of what makes I Will Bloom different.</p>
       </div>
-      <a class="inside-studio-visual bound-spread" href="/journal/#inside-pages" aria-label="Explore selected pages from inside I Will Bloom">
-        <span class="bound-sheet bound-sheet-left"><img src="/assets/look-inside/wonder.webp" width="917" height="1286" loading="lazy" alt="Moments of Wonder story page"/></span>
-        <span class="bound-sheet bound-sheet-right"><img src="/assets/look-inside/art.webp" width="917" height="1286" loading="lazy" alt="Colour and Calm illustration page"/></span>
-        <span class="bound-sheet bound-sheet-front"><img src="/assets/look-inside/reflection.webp" width="917" height="1286" loading="lazy" alt="Daily reflection page from the original journal"/></span>
+      <a class="inside-studio-visual approved-mockup" href="/journal/#inside-pages" aria-label="Explore selected original pages from the I Will Bloom journal">
+        <img src="/assets/look-inside/approved-spiral-journal.webp" width="1448" height="1086" loading="lazy" alt="Three overlapping I Will Bloom journal pages with authentic white spiral binding, soft shadows and a cream studio background" />
       </a>
       <p class="inside-studio-action"><a href="/journal/#inside-pages" class="btn ghost">Explore the pages inside →</a></p>
     </div>
