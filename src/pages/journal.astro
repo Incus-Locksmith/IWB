@@ -22,7 +22,7 @@ const product = {'@context':'https://schema.org','@type':'Product',name:'I Will 
   <div class="inside-look-heading">
     <p class="eyebrow">Original pages · a little preview</p>
     <h2 id="inside-look-title">Take a closer look inside.</h2>
-    <p>Choose a section to explore the real pages — from daily check-ins to illustrations and short stories.</p>
+    <p>From a milestone worth remembering to a little curiosity and calm, explore a few original pages from the journal.</p>
   </div>
   <div class="look-layout">
     <div class="look-options" role="group" aria-label="Choose a journal section">
@@ -35,9 +35,18 @@ const product = {'@context':'https://schema.org','@type':'Product',name:'I Will 
     </div>
     <div class="look-stage approved-gallery-stage">
       <figure class="approved-feature">
-        <img src="/assets/look-inside/iwb-milestones-spread.webp" width="1600" height="1130" loading="lazy" alt="Original I Will Bloom pages 56, 67 and 68 — Milestones, Break the Ice story and ice-cream colouring artwork — displayed with white spiral bindings on a cream background" />
-        <figcaption>Milestones · Moments of Wonder · Colour &amp; Calm</figcaption>
+        <img src="/assets/look-inside/iwb-milestones-revised-wire.webp" width="1600" height="1130" loading="lazy" alt="Original I Will Bloom pages 56, 67 and 68 — Milestones, Break the Ice story and ice-cream colouring artwork — displayed with white spiral bindings on a cream background" />
+        <figcaption>Page 56: Milestones · Pages 67–68: Moments of Wonder &amp; Colour &amp; Calm</figcaption>
       </figure>
+      <div class="wonder-explainer">
+        <p class="eyebrow">Moments of Wonder &amp; Colour &amp; Calm</p>
+        <h3>A little curiosity, a little calm.</h3>
+        <p><strong>Moments of Wonder</strong> is a collection of short, interesting stories designed with brain fog days in mind.</p>
+        <p>Each story is intentionally brief — something you can enjoy without needing to concentrate for too long. Just enough to spark curiosity, introduce something unexpected or make you smile.</p>
+        <p>Every story is paired with a <strong>Colour &amp; Calm</strong> page inspired by the same theme, giving you the option to put the words aside and enjoy a little creativity instead.</p>
+        <p>And if a story captures your imagination, there's always the opportunity to explore it further, perhaps with a quick Google search.</p>
+        <p class="wonder-signoff">Read a little. Colour a little. Discover something new. At your own pace.</p>
+      </div>
       <div class="selected-page-detail">
         <div>
           <p class="eyebrow">Explore the original artwork</p>
@@ -166,6 +175,12 @@ const product = {'@context':'https://schema.org','@type':'Product',name:'I Will 
 @media(max-width:580px){.journal-box .box-grid{grid-template-columns:1fr;gap:17px}.journal-box .box-grid figure:first-child{grid-column:auto}.journal-box .box-grid figure img{height:auto;max-height:480px;object-fit:contain}.journal-box .box-grid figure figcaption{padding:19px 22px 24px}.journal-box{padding-top:45px;padding-bottom:60px}}
 @media(prefers-reduced-motion:reduce){.journal-box .box-grid figure img{transition:none}}
 .journal-intro h1 span{display:block}.journal-intro h1{max-width:860px;text-wrap:balance}@media(max-width:520px){.journal-intro h1{font-size:clamp(36px,10vw,47px)}}
+
+.wonder-explainer{max-width:760px;margin:8px auto 44px;text-align:center}
+.wonder-explainer h3{font:400 clamp(32px,3.4vw,44px)/1.16 Forum,Georgia,serif;margin:12px 0 22px}
+.wonder-explainer p{font-size:15px;line-height:1.85;color:#536150;margin:0 auto 14px}
+.wonder-explainer .eyebrow{font-size:11px}
+.wonder-explainer .wonder-signoff{font:italic 22px/1.5 Forum,Georgia,serif;margin-top:23px;color:#47513e}
 </style>
 <script is:inline>
 (() => {
