@@ -30,7 +30,7 @@ const product = {'@context':'https://schema.org','@type':'Product',name:'I Will 
       <button type="button" data-look="support" aria-pressed="false">Ways you can support me <small>Tear-off support strips</small></button>
       <button type="button" data-look="colour" aria-pressed="false">Colour &amp; Calm <small>Quiet creative time</small></button>
       <button type="button" data-look="wonder" aria-pressed="false">Moments of Wonder <small>Curiosity and stories</small></button>
-      <button type="button" data-look="art" aria-pressed="false">Illustrated pages <small>Colouring artwork</small></button>
+      <button type="button" data-look="milestones" aria-pressed="false">Milestones/Reflections <small>Moments that mattered</small></button>
       <button type="button" data-look="breathing" aria-pressed="false">Five-finger breathing <small>A gentle exercise</small></button>
     </div>
     <div class="look-stage approved-gallery-stage">
@@ -199,7 +199,7 @@ const product = {'@context':'https://schema.org','@type':'Product',name:'I Will 
   support:["Ways you can support me","Original I Will Bloom practical support tear-off page"],
   colour:["Colour & Calm","Original I Will Bloom colouring artwork — page 127"],
   wonder:["Moments of Wonder","Original I Will Bloom short story"],
-  art:["Illustrated pages","Original I Will Bloom illustrated mushroom colouring page"],
+  milestones:["Milestones/Reflections","Original I Will Bloom page 137, Milestones, Moments That Mattered"],
   breathing:["Five-finger breathing","Original I Will Bloom breathing exercise page"]
  };
  const mockup=document.querySelector("#look-mockup");
@@ -216,7 +216,7 @@ const product = {'@context':'https://schema.org','@type':'Product',name:'I Will 
    mockup.src="/assets/look-inside/iwb-preview-"+key+".webp";
    mockup.alt=options[key][0]+" — three spiral-bound journal pages, selected page in the centre";
    mockupCaption.textContent=options[key][0]+" — a look inside the journal";
-   original.src="/assets/look-inside/"+key+".webp";
+   original.src=key==="milestones"?"/assets/look-inside/iwb-milestones137.webp":"/assets/look-inside/"+key+".webp";
    original.alt=options[key][1];
    link.href=original.src;
    caption.textContent=options[key][0];
