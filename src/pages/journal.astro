@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Checkout from '../components/Checkout.astro';
-const product = {'@context':'https://schema.org','@type':'Product',name:'I Will Bloom guided cancer support journal',description:'An A5 hardback spiral journal with guided reflection, quiet activities and everyday practical space.',image:'https://www.iwillbloom.com/assets/verified/journal-cover.webp',brand:{'@type':'Brand',name:'I Will Bloom'},sku:'iwb-journal',url:'https://www.iwillbloom.com/journal/',offers:{'@type':'Offer',price:'38.00',priceCurrency:'EUR',url:'https://www.iwillbloom.com/journal/'}};
+const product = {'@context':'https://schema.org','@type':'Product',name:'I Will Bloom guided cancer support journal',description:'An A5 hardback spiral journal with guided reflection, quiet activities and everyday practical space.',image:'https://www.iwillbloom.com/assets/verified/journal-cover.webp',brand:{'@type':'Brand',name:'I Will Bloom'},sku:'iwb-journal',url:'https://www.iwillbloom.com/journal/',additionalProperty:[{'@type':'PropertyValue',name:'Order status',value:'Checkout preview; payments not yet available'}]};
 ---
 <Base title="I Will Bloom guided cancer support journal · €38" description="Discover the €38 I Will Bloom journal, its guided pages and thoughtful accompanying extras. For yourself or someone you love."><script type="application/ld+json" set:html={JSON.stringify(product)}/><section class="pageintro journal-intro"><p class="eyebrow">The journal · made with care</p><h1><span>Make room for</span><span>every kind of day.</span></h1><p>A guided cancer support journal, with thoughtful extras — for yourself or someone you love.</p></section>
 <section class="section container split product-details journal-purchase">
