@@ -171,6 +171,13 @@ import { indexable } from "../data/site.mjs";
 #story .founder-beach-crop{position:relative;width:100%;aspect-ratio:614/1086;overflow:hidden;border-radius:16px;background:#e7ded2}
 #story .founder-beach-crop img{display:block;position:absolute;top:0;left:-129%;width:236%;max-width:none;height:100%;aspect-ratio:auto;object-fit:fill;border-radius:0}
 #story .founder-beach-photo figcaption{margin-top:12px}
+
+/* The polished journal photograph leads; the approved studio page preview is the inset. */
+.product-gallery-main{background:#eeeae1;padding:clamp(12px,2.2vw,22px)}
+.product-gallery-main img{width:100%;max-height:540px;height:auto;object-fit:contain}
+.product-gallery-detail{width:45%;background:#fffdf9;padding:8px 8px 4px}
+.product-gallery-detail img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#faf7f0}
+@media(max-width:450px){.product-gallery-detail{width:46%}}
 </style>
 </head>
 <body><a class="skip" href="#main">Skip to content</a>
@@ -181,8 +188,8 @@ import { indexable } from "../data/site.mjs";
   <section id="home" class="hero"><div class="container hero-inner"><div class="hero-copy"><div class="eyebrow">A guided cancer support journal</div><h1>Every thought deserves <em>somewhere gentle</em> to land.</h1><p>For the appointments, the unexpected emotions and everything that carries on in between. Thoughtful prompts, practical pages and creative moments, all in one beautifully made journal.</p><div class="actions"><a class="btn" href="/journal/#order">Shop the journal · €38</a><a class="text-link" href="/journal/#inside-pages">Look inside →</a></div></div><figure class="hero-photo"><img src="/assets/verified/hero-approved.webp" width="1122" height="1402" alt="Rachel holding the I Will Bloom guided journal in a sunlit garden" fetchpriority="high"/></figure></div></section>
   <section id="shop" class="section product"><div class="container purchase">
   <div class="product-gallery" aria-label="A closer look at I Will Bloom">
-    <figure class="product-gallery-main"><img src="/assets/verified/journal-cover.webp" width="1080" height="1350" loading="lazy" alt="The I Will Bloom spiral-bound journal, showing its cloud cover and gold lotus"/></figure>
-    <figure class="product-gallery-detail"><img src="/assets/verified/daily-reflection.webp" loading="lazy" alt="An example of a daily reflection page inside I Will Bloom"/><figcaption>A glimpse inside</figcaption></figure>
+    <figure class="product-gallery-main"><img src="/assets/verified/iwb-journal-closeup.webp" loading="lazy" alt="The I Will Bloom journal held in hands, showing its cloud cover, gold lotus and white spiral binding"/></figure>
+    <figure class="product-gallery-detail"><img src="/assets/look-inside/approved-spiral-journal.webp" loading="lazy" alt="A studio presentation of three spiral-bound sample pages from inside I Will Bloom"/><figcaption>A glimpse inside</figcaption></figure>
   </div>
   <div class="copy product-info"><div class="eyebrow">The journal</div><h2>A little more than a notebook.</h2>
   <p>Beautiful to hold, easy to make your own. An A5 hardback journal with guided reflections, creative activities and thoughtful practical pages.</p>
