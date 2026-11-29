@@ -146,6 +146,25 @@ const product = {'@context':'https://schema.org','@type':'Product',name:'I Will 
 .inside-look .selected-page-detail a img{height:180px;width:auto;max-width:100%;object-fit:contain;box-shadow:4px 7px 14px #424a3b26}
 @media(max-width:700px){.inside-look .look-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:430px){.inside-look .selected-page-detail{grid-template-columns:1fr 105px;gap:15px;padding:15px}.inside-look .selected-page-detail a img{height:135px}}
+
+/* Bloom box: refined documentary photography, retaining genuine items and packaging. */
+.journal-box{padding-top:62px;padding-bottom:86px}
+.journal-box>p{max-width:680px}
+.journal-box .box-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:38px}
+.journal-box .box-grid figure{display:flex;flex-direction:column;margin:0;background:#fffdf8;border:1px solid #e8e4d9;box-shadow:0 7px 24px rgba(56,63,51,.055);overflow:hidden}
+.journal-box .box-grid figure:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.18fr) minmax(260px,.82fr);align-items:center;background:#f2efe8}
+.journal-box .box-grid figure>a{display:block;min-width:0;background:#f3f0ea;overflow:hidden}
+.journal-box .box-grid figure img{display:block;width:100%;height:clamp(360px,43vw,490px);object-fit:contain;object-position:center;background:#f3f0ea;filter:brightness(1.12) contrast(.96) saturate(.90);transition:filter .25s ease}
+.journal-box .box-grid figure:first-child img{height:clamp(340px,46vw,510px);object-fit:cover;object-position:center 58%}
+.journal-box .box-grid figure figcaption{padding:24px 28px 30px;background:#fffdf8}
+.journal-box .box-grid figure:first-child figcaption{padding:clamp(25px,4vw,54px);background:transparent}
+.journal-box .box-grid figure h3{font:400 clamp(26px,2.7vw,35px)/1.13 Forum,Georgia,serif;margin:0 0 12px}
+.journal-box .box-grid figure p{font-size:14px;line-height:1.75;color:#5a6556}
+.journal-box .box-grid figure a:focus-visible{outline:3px solid #9b8055;outline-offset:-4px}
+.journal-box .box-grid figure a:hover img{filter:brightness(1.16) contrast(.98) saturate(.93)}
+@media(max-width:780px){.journal-box .box-grid figure:first-child{grid-template-columns:1fr}.journal-box .box-grid figure:first-child img{height:auto;max-height:500px;object-fit:contain}.journal-box .box-grid figure:first-child figcaption{padding:24px}}
+@media(max-width:580px){.journal-box .box-grid{grid-template-columns:1fr;gap:17px}.journal-box .box-grid figure:first-child{grid-column:auto}.journal-box .box-grid figure img{height:auto;max-height:480px;object-fit:contain}.journal-box .box-grid figure figcaption{padding:19px 22px 24px}.journal-box{padding-top:45px;padding-bottom:60px}}
+@media(prefers-reduced-motion:reduce){.journal-box .box-grid figure img{transition:none}}
 </style>
 <script is:inline>
 (() => {
