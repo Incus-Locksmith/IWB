@@ -35,7 +35,7 @@ const product = {'@context':'https://schema.org','@type':'Product',name:'I Will 
     </div>
     <div class="look-stage">
       <figure>
-        <a id="look-enlarge" href="/assets/look-inside/reflection.webp" target="_blank" rel="noopener" aria-label="Open selected journal page at full size">
+        <a id="look-enlarge" class="look-bound-page" href="/assets/look-inside/reflection.webp" target="_blank" rel="noopener" aria-label="Open selected journal page at full size">
           <img id="look-image" src="/assets/look-inside/reflection.webp" width="917" height="1286" loading="lazy" alt="Original I Will Bloom self check-in page" />
         </a>
         <figcaption id="look-caption" aria-live="polite">A moment for me</figcaption>
@@ -98,6 +98,14 @@ const product = {'@context':'https://schema.org','@type':'Product',name:'I Will 
 .journal-gifting-action{border-left:1px solid #c4cabd;padding-left:30px}
 @media(max-width:850px){.journal-purchase{padding-top:45px}.journal-purchase-media .product-photo img{max-height:490px}.journal-gifting-inner{grid-template-columns:1fr;gap:25px}.journal-gifting-action{border:0;border-top:1px solid #c4cabd;padding:16px 0 0}}
 @media(max-width:520px){.journal-box .box-grid img{height:auto;max-height:420px}.journal-intro{padding:33px 20px}.journal-purchase-copy{padding-top:0}}
+
+/* Authentic printed pages with the journal's white spiral binding. */
+.look-stage figure{background:linear-gradient(145deg,#eeece4,#e5e6dd);padding:clamp(28px,4vw,50px)}
+.look-stage figure a.look-bound-page{position:relative;display:block;max-width:440px;margin:0 auto;background:#fff;padding:clamp(10px,2vw,18px);padding-left:clamp(29px,4vw,44px);border:1px solid #e6e7e1;border-radius:5px 8px 8px 5px;box-shadow:11px 18px 28px #343b312a;text-decoration:none}
+.look-stage figure a.look-bound-page::before{content:"";position:absolute;z-index:2;top:2.3%;bottom:2.3%;left:-18px;width:42px;background-image:radial-gradient(ellipse 14px 7px at center,transparent 51%,#fcfdfc 54%,#c6cbc9 67%,#f7f8f6 78%,transparent 81%);background-repeat:repeat-y;background-size:42px 30px;filter:drop-shadow(1px 1px 1px #9997);pointer-events:none}
+.look-stage figure a.look-bound-page img{box-shadow:none;max-height:none;width:100%;height:auto;aspect-ratio:917/1286;object-fit:contain}
+.look-bound-page:focus-visible{outline:3px solid #967944;outline-offset:5px}
+@media(max-width:500px){.look-stage figure{padding:25px 21px 28px 31px}.look-stage figure a.look-bound-page{padding-left:27px}.look-stage figure a.look-bound-page::before{left:-14px;width:32px;background-size:32px 26px}}
 </style>
 <script is:inline>
 (() => {
