@@ -36,7 +36,17 @@ import { indexable } from "../data/site.mjs";
 
 .hero-inner{grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:clamp(2rem,6vw,6rem);padding-block:clamp(2.5rem,6vw,5.5rem);min-height:0}
 .hero-photo{margin:0}
-.hero-photo img{height:auto;aspect-ratio:4/5;object-position:center 46%}
+/* Editorial hero: natural soft edges, without the former arched crop. */
+.hero-photo img{
+  height:auto;
+  aspect-ratio:4/5;
+  object-position:center 46%;
+  border-radius:0;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 13%,#000 100%),linear-gradient(to bottom,#000 0%,#000 84%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent 0%,#000 13%,#000 100%),linear-gradient(to bottom,#000 0%,#000 84%,transparent 100%);
+  mask-composite:intersect;
+}
 .hero p{max-width:42ch}
 .text-link{text-underline-offset:.25em;font-weight:700}
 .actions{align-items:center;column-gap:1.5rem}
