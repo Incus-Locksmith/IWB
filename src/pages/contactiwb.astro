@@ -1,4 +1,159 @@
 ---
 import Base from "../layouts/Base.astro";
 ---
-<Base title="Contact Rachel" description="Contact I Will Bloom about gifts, the journal, professional enquiries and bulk purchases."><article class="prose"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / A real person, happy to help.</nav><p class="eyebrow">Contact I Will Bloom</p><h1>A real person, happy to help.</h1><p>If you are choosing the journal for yourself or someone you care about, or would like to discuss it for your organisation, Rachel welcomes your questions.</p><p><a class="btn" href="mailto:connect@iwillbloom.com">connect@iwillbloom.com</a></p><h2>What can we help with?</h2><ul><li>Choosing the journal as a gift</li><li>Questions about the journal</li><li>Healthcare, clinic and charity enquiries</li><li>Bulk purchases and collaborations</li></ul><p>Please avoid including private medical details in your message. This inbox does not offer medical advice.</p></article></Base>
+<Base title="Contact us" description="Get in touch with I Will Bloom about the journal, thoughtful gifts, delivery, collaborations or organisational orders. Follow I Will Bloom on Facebook, Instagram and TikTok.">
+<section class="contact-hero">
+  <div class="container contact-hero-grid">
+    <div class="contact-intro">
+      <nav class="contact-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> Contact</nav>
+      <p class="eyebrow">Get in touch · I Will Bloom</p>
+      <h1>We're here to listen.</h1>
+      <p class="contact-lead">A question about the journal? Choosing a gift? Thinking about a meaningful order for your organisation?</p>
+      <p>Whatever brought you here, you're welcome to get in touch. Your message will be read by a real person.</p>
+      <a class="btn ghost contact-direct" href="mailto:connect@iwillbloom.com">Email us directly →</a>
+      <p class="contact-address">connect@iwillbloom.com</p>
+    </div>
+    <figure class="contact-hero-photo">
+      <img src="/assets/verified/iwb-journal-closeup.webp" alt="The I Will Bloom journal with its gold lotus emblem and white spiral binding" loading="eager"/>
+      <figcaption>One page at a time, whenever you're ready.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="contact-body section">
+ <div class="container contact-main-grid">
+  <div class="contact-left">
+    <p class="eyebrow">A little note to us</p>
+    <h2>Tell us what's on your mind.</h2>
+    <p>Whether it's a practical question or something you'd like us to know, we'd love to hear from you.</p>
+    <div class="contact-topics">
+      <div><span>01</span><div><h3>Journal &amp; gifting</h3><p>Questions about what is included or choosing a journal for someone you care about.</p></div></div>
+      <div><span>02</span><div><h3>Orders &amp; delivery</h3><p>Help with delivery information, purchases and general product questions.</p></div></div>
+      <div><span>03</span><div><h3>Bulk purchases &amp; partnerships</h3><p>For clinics, charities, hospitals and organisations, <a href="/for-healthcare-pros/">our bulk-order page</a> also has a dedicated quotation form.</p></div></div>
+    </div>
+    <div class="contact-note"><p>A gentle reminder</p><span>Please avoid sharing private medical details. I Will Bloom is a non-medical journal, and this inbox doesn't provide medical advice or urgent support.</span></div>
+  </div>
+  <form class="contact-form" id="contact-form">
+    <h2>Send a message.</h2>
+    <p>Fill in a few details and your email app will open with your message prepared for you to send.</p>
+    <div class="contact-form-grid">
+      <label>Your name <span>*</span><input name="name" autocomplete="name" maxlength="100" placeholder="Your name" required /></label>
+      <label>Email address <span>*</span><input name="email" type="email" autocomplete="email" maxlength="180" placeholder="you@example.com" required /></label>
+    </div>
+    <label>What's your message about? <span>*</span>
+      <select name="topic" required>
+        <option value="" selected disabled>Please select</option>
+        <option>Question about the journal</option>
+        <option>Gifting</option>
+        <option>Orders and delivery</option>
+        <option>Bulk orders and organisations</option>
+        <option>Press, collaboration or another enquiry</option>
+      </select>
+    </label>
+    <label>Your message <span>*</span><textarea name="message" rows="6" maxlength="3000" required placeholder="How can we help?"></textarea></label>
+    <button class="btn contact-submit" type="submit">Prepare my message →</button>
+    <p class="contact-form-help">Your email app will open. The message isn't sent until you press Send.</p>
+    <p class="contact-form-email">Or email <a href="mailto:connect@iwillbloom.com">connect@iwillbloom.com</a> directly.</p>
+  </form>
+ </div>
+</section>
+
+<section class="contact-social">
+  <div class="container contact-social-inner">
+    <div>
+      <p class="eyebrow">Stay connected</p>
+      <h2>Little moments, shared together.</h2>
+      <p>Follow I Will Bloom for journal inspiration, thoughtful reminders and a little colour and calm.</p>
+    </div>
+    <div class="contact-social-links" aria-label="I Will Bloom social media">
+      <a href="https://www.facebook.com/iwillbloomjournal" target="_blank" rel="noopener noreferrer" aria-label="Visit I Will Bloom on Facebook (opens in a new tab)"><span class="contact-social-icon" aria-hidden="true">f</span><span><strong>Facebook</strong><small>@iwillbloomjournal</small></span><span class="contact-social-arrow" aria-hidden="true">↗</span></a>
+      <a href="https://www.instagram.com/iwillbloomjournal/" target="_blank" rel="noopener noreferrer" aria-label="Visit I Will Bloom on Instagram (opens in a new tab)"><span class="contact-social-icon insta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><span><strong>Instagram</strong><small>@iwillbloomjournal</small></span><span class="contact-social-arrow" aria-hidden="true">↗</span></a>
+      <a href="https://www.tiktok.com/@iwillbloomjournal" target="_blank" rel="noopener noreferrer" aria-label="Visit I Will Bloom on TikTok (opens in a new tab)"><span class="contact-social-icon tiktok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 2c.27 2.39 1.68 3.84 4 4.07v3.57a8.7 8.7 0 0 1-4-.96v6.29a6.98 6.98 0 1 1-7.27-6.96v3.78a3.2 3.2 0 1 0 3.47 3.18V2h3.8Z"/></svg></span><span><strong>TikTok</strong><small>@iwillbloomjournal</small></span><span class="contact-social-arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="contact-signoff container">
+  <p class="eyebrow">With care, always</p>
+  <h2>Support for your mind, not just your schedule.</h2>
+  <a class="btn ghost" href="/journal/">Discover the journal →</a>
+</section>
+<style>
+.contact-hero{background:#f0efe7;border-bottom:1px solid #e7e2d8}
+.contact-hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(30px,6vw,85px);padding-top:62px;padding-bottom:68px}
+.contact-breadcrumb{font-size:12px;display:flex;gap:12px;color:#737e71;margin-bottom:50px}.contact-breadcrumb a{text-underline-offset:4px}
+.contact-intro h1,.contact-left h2,.contact-form h2,.contact-social h2,.contact-signoff h2{font:400 clamp(42px,5vw,67px)/1.08 Forum,Georgia,serif;letter-spacing:-.035em;margin:12px 0 24px;color:#364337}
+.contact-intro>p:not(.eyebrow):not(.contact-address),.contact-left>p:not(.eyebrow),.contact-social p:not(.eyebrow){font-size:15px;line-height:1.9;color:#5f6d5e;max-width:600px}
+.contact-intro .contact-lead{font-size:19px!important;line-height:1.7!important;color:#435143!important}
+.contact-direct{margin-top:17px}
+.contact-intro .contact-address{font-size:12px;color:#798477;margin:14px 0 0}
+.contact-hero-photo{margin:0;background:#e7e5dc;padding:clamp(15px,2.6vw,30px)}
+.contact-hero-photo img{display:block;width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;object-position:center}
+.contact-hero-photo figcaption{font-size:11px;color:#687365;padding-top:13px;text-align:center}
+.contact-body{background:#fbf8f1}
+.contact-main-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(36px,6vw,90px);align-items:start}
+.contact-left h2{font-size:clamp(39px,4vw,54px)}
+.contact-topics{margin-top:37px;border-top:1px solid #d8d8cb}
+.contact-topics>div{display:grid;grid-template-columns:40px 1fr;gap:13px;padding:19px 0;border-bottom:1px solid #d8d8cb}
+.contact-topics>div>span{font:400 24px Forum,serif;color:#b29a6b}
+.contact-topics h3{font:400 25px Forum,Georgia,serif;margin:0 0 5px}
+.contact-topics p{font-size:13px;line-height:1.7;color:#6a7566;margin:0}
+.contact-topics a{text-underline-offset:3px}
+.contact-note{margin-top:35px;border-left:2px solid #baa879;padding:5px 0 5px 20px}
+.contact-note p{font:400 22px Forum,Georgia,serif;margin:0 0 10px}
+.contact-note span{color:#737d70;font-size:12px;line-height:1.75;display:block}
+.contact-form{background:#fffefa;border:1px solid #e5e1d7;padding:clamp(25px,3vw,45px);box-shadow:0 12px 33px #56634e0b}
+.contact-form h2{font-size:clamp(34px,3.5vw,44px);margin:0 0 11px}
+.contact-form>p{font-size:13px;line-height:1.75;color:#677366;margin-bottom:24px}
+.contact-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.contact-form label{font-size:12px;font-weight:700;color:#465341;display:flex;flex-direction:column;gap:8px;margin-bottom:19px}
+.contact-form label span{color:#a68a5f}
+.contact-form input,.contact-form select,.contact-form textarea{width:100%;min-width:0;font:400 14px 'Red Hat Display',sans-serif;padding:13px 14px;color:#334131;background:#fbfaf7;border:1px solid #d6d8ca;border-radius:0}
+.contact-form textarea{resize:vertical}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{outline:2px solid #a7b396;outline-offset:1px}
+.contact-submit{cursor:pointer;width:100%}
+.contact-form .contact-form-help{font-size:11px;color:#778172;margin:14px 0 11px}
+.contact-form .contact-form-email{font-size:12px;margin:0;color:#596957}
+.contact-form .contact-form-email a{text-underline-offset:4px}
+.contact-social{background:#e9ecdf;padding:85px 0}
+.contact-social-inner{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,5vw,90px);align-items:center}
+.contact-social h2{font-size:clamp(37px,3.6vw,54px)}
+.contact-social-links{display:grid;gap:10px}
+.contact-social-links>a{display:grid;grid-template-columns:50px 1fr 18px;gap:16px;align-items:center;padding:17px 22px;text-decoration:none;background:#fffef9;border:1px solid #d9dfd2;transition:background .2s}
+.contact-social-links>a:hover{background:#f5f5eb}
+.contact-social-icon{width:43px;height:43px;display:grid;place-items:center;border:1px solid #ced5c7;color:#4c604a;font:700 25px Arial,sans-serif;border-radius:50%}
+.contact-social-icon svg{width:22px;height:22px}
+.contact-social-links strong{display:block;font:400 24px Forum,Georgia,serif}
+.contact-social-links small{display:block;margin-top:3px;font-size:11px;color:#71806f}
+.contact-social-arrow{color:#8f987f;font-size:19px}
+.contact-signoff{text-align:center;padding-top:95px;padding-bottom:100px}
+.contact-signoff h2{max-width:770px;margin:14px auto 25px;font-size:clamp(37px,4vw,53px)}
+@media(max-width:900px){.contact-hero-grid,.contact-main-grid,.contact-social-inner{grid-template-columns:1fr}.contact-hero-photo{max-width:540px}.contact-social{padding:65px 0}}
+@media(max-width:600px){.contact-hero-grid{padding-top:35px;padding-bottom:53px}.contact-breadcrumb{margin-bottom:25px}.contact-form-grid{grid-template-columns:1fr;gap:0}.contact-body{padding-top:60px;padding-bottom:70px}.contact-social-links>a{padding:14px 16px;gap:12px}.contact-hero-photo img{max-height:560px;object-fit:contain}.contact-signoff{padding-top:60px;padding-bottom:72px}}
+@media(prefers-reduced-motion:reduce){.contact-social-links>a{transition:none}}
+</style>
+<script is:inline>
+  const form = document.querySelector("#contact-form");
+  if (form) {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const read = (name) => String(data.get(name) || "").trim();
+      const subject = "I Will Bloom — " + read("topic");
+      const body = [
+        "Hello Rachel,",
+        "",
+        "Name: " + read("name"),
+        "Email: " + read("email"),
+        "Enquiry: " + read("topic"),
+        "",
+        read("message"),
+        "",
+        "Thank you"
+      ].join("\n");
+      window.location.href = "mailto:connect@iwillbloom.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    });
+  }
+</script>
+</Base>
