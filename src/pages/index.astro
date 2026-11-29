@@ -1,5 +1,19 @@
 ---
-import { indexable } from "../data/site.mjs";
+import { indexable, site } from "../data/site.mjs";
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": site + "/#organization",
+  name: "I Will Bloom",
+  url: site + "/",
+  logo: site + "/assets/verified/lotus.png",
+  description: "A non-medical guided cancer support journal created from lived experience.",
+  sameAs: [
+    "https://www.facebook.com/iwillbloomjournal",
+    "https://www.instagram.com/iwillbloomjournal/",
+    "https://www.tiktok.com/@iwillbloomjournal"
+  ]
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -13,11 +27,18 @@ import { indexable } from "../data/site.mjs";
   <meta property="og:description" content="Support for your mind — not just your schedule." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.iwillbloom.com/" />
+  <meta property="og:site_name" content="I Will Bloom" />
+  <meta property="og:image" content="https://www.iwillbloom.com/assets/verified/iwb-journal-closeup.webp" />
+  <meta property="og:image:alt" content="I Will Bloom guided journal" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="I Will Bloom | A Guided Cancer Support Journal" />
+  <meta name="twitter:description" content="A thoughtfully designed guided cancer support journal, created from lived experience." />
+  <meta name="twitter:image" content="https://www.iwillbloom.com/assets/verified/iwb-journal-closeup.webp" />
   <meta name="theme-color" content="#b4b9a3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Forum&family=Red+Hat+Display:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"I Will Bloom","url":"https://www.iwillbloom.com/","description":"A guided cancer support journal created from lived experience."}</script>
+  <script type="application/ld+json" set:html={JSON.stringify(organization)} />
   <style is:global>
     h1,h2,h3,.quote{letter-spacing:-.025em}
 
