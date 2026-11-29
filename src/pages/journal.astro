@@ -35,11 +35,10 @@ const product = {'@context':'https://schema.org','@type':'Product',name:'I Will 
     </div>
     <div class="look-stage approved-gallery-stage">
       <figure class="approved-feature">
-        <div class="approved-book-interactive" aria-label="Three spiral-bound journal leaves with a selectable centre page">
-          <img class="approved-book-base" src="/assets/look-inside/approved-spiral-journal.webp" width="1600" height="1130" loading="lazy" alt="Three original I Will Bloom journal pages in the approved white spiral-bound studio arrangement" />
-          <img id="look-centre-page" class="approved-book-centre-page" src="/assets/look-inside/reflection.webp" alt="" aria-hidden="true" hidden />
+        <div class="approved-book-gallery" aria-label="Six spiral-bound journal preview photographs">
+          <img id="look-mockup" src="/assets/look-inside/iwb-preview-reflection.webp" width="1448" height="1086" loading="lazy" alt="A moment for me — three spiral-bound journals with the selected reflection page in the centre" />
         </div>
-        <figcaption>Inside I Will Bloom — selected original journal pages</figcaption>
+        <figcaption id="look-mockup-caption">A moment for me — a look inside the journal</figcaption>
       </figure>
       <div class="wonder-explainer">
         <p class="eyebrow">Moments of Wonder &amp; Colour &amp; Calm</p>
@@ -185,59 +184,41 @@ const product = {'@context':'https://schema.org','@type':'Product',name:'I Will 
 .wonder-explainer .eyebrow{font-size:11px}
 .wonder-explainer .wonder-signoff{font:italic 22px/1.5 Forum,Georgia,serif;margin-top:23px;color:#47513e}
 
-/* A selected preview replaces ONLY the print inside the original photographed
-   centre sheet: smaller artwork, generous paper margins, no raised card edges. */
-.inside-look .approved-book-interactive{
- position:relative;width:100%;aspect-ratio:1600/1130;overflow:hidden;isolation:isolate
+/* Each selection loads one finished photographed spiral-bound mockup.
+   No image overlay, masks or generated wire coils. */
+.inside-look .approved-book-gallery{width:100%;aspect-ratio:4/3;overflow:hidden}
+.inside-look .approved-feature .approved-book-gallery img{
+ display:block;width:100%;height:100%;object-fit:contain;aspect-ratio:4/3;
+ box-shadow:none;border:0;background:transparent
 }
-.inside-look .approved-feature .approved-book-base{
- display:block;width:100%;height:100%;aspect-ratio:1600/1130;object-fit:contain
-}
-.inside-look .approved-book-interactive.has-selected-page::before{
- content:"";position:absolute;pointer-events:none;z-index:2;
- left:29.4%;top:8.6%;width:39.2%;height:82.2%;
- background:linear-gradient(90deg,#f9f8f4 0%,#fefdfa 15%,#fffefa 65%,#f7f5ef 100%);
- box-shadow:none;
- -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 1.5%,#000 98.5%,transparent 100%);
- mask-image:linear-gradient(to right,transparent 0%,#000 1.5%,#000 98.5%,transparent 100%);
-}
-.inside-look .approved-feature .approved-book-centre-page{
- position:absolute;display:block;z-index:3;
- left:33%;top:12%;width:32%;height:74.5%;
- aspect-ratio:auto;object-fit:fill;max-height:none;
- border:0;border-radius:0;box-shadow:none;background:transparent;
- filter:contrast(.96) saturate(.90);
- mix-blend-mode:multiply;
- -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 2.5%,#000 97%,transparent 100%);
- mask-image:linear-gradient(to bottom,transparent 0%,#000 2.5%,#000 97%,transparent 100%);
-}
-.inside-look .approved-feature .approved-book-centre-page[hidden]{display:none}
 </style>
 <script is:inline>
 (() => {
  const options = {
   reflection:["A moment for me","Original I Will Bloom self check-in page"],
   support:["Ways you can support me","Original I Will Bloom practical support tear-off page"],
-  colour:["Colour & Calm","Original I Will Bloom lotus colouring artwork"],
-  wonder:["Moments of Wonder","Original I Will Bloom story page"],
-  art:["Creative pages","Original I Will Bloom illustrated mushroom colouring page"],
+  colour:["Colour & Calm","Original I Will Bloom colouring artwork — page 127"],
+  wonder:["Moments of Wonder","Original I Will Bloom short story"],
+  art:["Illustrated pages","Original I Will Bloom illustrated mushroom colouring page"],
   breathing:["Five-finger breathing","Original I Will Bloom breathing exercise page"]
  };
- const centrePage=document.querySelector("#look-centre-page");
- const image=document.querySelector("#look-image");
+ const mockup=document.querySelector("#look-mockup");
+ const mockupCaption=document.querySelector("#look-mockup-caption");
+ const original=document.querySelector("#look-image");
  const caption=document.querySelector("#look-caption");
  const link=document.querySelector("#look-enlarge");
- document.querySelectorAll("[data-look]").forEach(button=>{
+ const buttons=document.querySelectorAll("[data-look]");
+ buttons.forEach(button=>{
   button.addEventListener("click",()=>{
    const key=button.dataset.look;
    if(!Object.prototype.hasOwnProperty.call(options,key))return;
-   document.querySelectorAll("[data-look]").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
-   centrePage.src="/assets/look-inside/"+key+".webp";
-   centrePage.hidden=false;
-   centrePage.parentElement.classList.add("has-selected-page");
-   image.src="/assets/look-inside/"+key+".webp";
-   image.alt=options[key][1];
-   link.href=image.src;
+   buttons.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
+   mockup.src="/assets/look-inside/iwb-preview-"+key+".webp";
+   mockup.alt=options[key][0]+" — three spiral-bound journal pages, selected page in the centre";
+   mockupCaption.textContent=options[key][0]+" — a look inside the journal";
+   original.src="/assets/look-inside/"+key+".webp";
+   original.alt=options[key][1];
+   link.href=original.src;
    caption.textContent=options[key][0];
   });
  });
