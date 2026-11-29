@@ -197,6 +197,14 @@ const product = {'@context':'https://schema.org','@type':'Product',name:'I Will 
 }
 .inside-look .approved-feature .approved-book-centre-page[hidden]{display:none}
 @media(max-width:600px){.inside-look .approved-feature .approved-book-centre-page{left:29.55%;top:14.6%;width:39.3%;height:77.4%}}
+
+/* When a visitor selects a page, hide the original artwork above the replacement.
+   Keep the surrounding real white coil and the paper's original edges visible. */
+.inside-look .approved-book-interactive.has-selected-page::before{
+ content:"";position:absolute;z-index:2;background:#fff;
+ left:29.55%;top:7.5%;width:39.3%;height:10.5%;pointer-events:none;
+}
+.inside-look .approved-feature .approved-book-centre-page{z-index:3}
 </style>
 <script is:inline>
 (() => {
@@ -219,6 +227,7 @@ const product = {'@context':'https://schema.org','@type':'Product',name:'I Will 
    document.querySelectorAll("[data-look]").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
    centrePage.src="/assets/look-inside/"+key+".webp";
    centrePage.hidden=false;
+   centrePage.parentElement.classList.add("has-selected-page");
    image.src="/assets/look-inside/"+key+".webp";
    image.alt=options[key][1];
    link.href=image.src;
