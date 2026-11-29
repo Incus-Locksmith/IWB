@@ -149,16 +149,18 @@ import { indexable } from "../data/site.mjs";
 .inside-studio-action{text-align:center;margin-top:32px}
 @media(max-width:550px){.inside-studio-head{margin-bottom:20px}.inside-studio-visual img{width:100%}}
 
-/* Recreate the journal's white spiral binding around actual original page images. */
-.bound-spread{position:relative;display:block;isolation:isolate;height:clamp(330px,59vw,690px);max-width:1040px;margin-inline:auto;overflow:visible;text-decoration:none}
-.bound-sheet{position:absolute;display:block;width:46%;max-width:390px;background:#fff;padding:clamp(10px,1.8vw,20px);padding-left:clamp(26px,3.4vw,44px);border:1px solid #e7e5de;border-radius:5px 8px 8px 5px;box-shadow:12px 18px 35px rgba(46,51,43,.16);transform-origin:bottom center}
-.bound-sheet img{display:block;width:100%;height:auto;aspect-ratio:917/1286;object-fit:contain;background:#fff}
-.bound-sheet::before{content:"";position:absolute;z-index:2;top:3%;bottom:3%;left:-17px;width:40px;background-image:radial-gradient(ellipse 14px 7px at center,transparent 51%,#fafbf9 54%,#c6cbc8 67%,#f5f6f4 78%,transparent 81%);background-repeat:repeat-y;background-size:40px 30px;filter:drop-shadow(1px 1px 1px #9997);pointer-events:none}
-.bound-sheet-left{left:12%;top:11%;transform:rotate(-13deg);z-index:1}
-.bound-sheet-right{right:12%;top:10%;transform:rotate(12deg);z-index:2}
-.bound-sheet-front{left:50%;top:2%;transform:translateX(-50%);z-index:3}
-.bound-spread:hover .bound-sheet-front{box-shadow:15px 22px 45px rgba(46,51,43,.19)}
-@media(max-width:650px){.bound-spread{height:clamp(330px,88vw,510px)}.bound-sheet{width:59%;padding:8px;padding-left:27px}.bound-sheet-left{left:6%}.bound-sheet-right{right:6%}.bound-sheet::before{left:-13px;width:30px;background-size:30px 26px}}
+/* True-to-mockup composition: three tactile A5 pages, prominent front leaf, studio cream. */
+.inside-studio{background:#f8f4ed}
+.inside-studio-visual.bound-spread{position:relative;display:block;isolation:isolate;width:100%;max-width:1100px;height:clamp(450px,69vw,840px);margin:4px auto 0;text-decoration:none;overflow:visible}
+.bound-spread .bound-sheet{position:absolute;display:block;box-sizing:border-box;width:52%;max-width:none;background:#fff;border:1px solid #e8e6e1;border-radius:5px 7px 8px 5px;padding:clamp(11px,1.8vw,23px) clamp(10px,1.65vw,20px) clamp(12px,1.8vw,23px) clamp(38px,4vw,58px);box-shadow:1px 2px 0 #f5f3ef,11px 14px 19px #534b4220,18px 27px 45px #534b4215;transform-origin:50% 75%;transition:box-shadow .2s ease}
+.bound-spread .bound-sheet img{display:block;width:100%;height:auto;aspect-ratio:917/1286;object-fit:contain;background:#fff;border:0;box-shadow:none}
+.bound-spread .bound-sheet::before{content:"";pointer-events:none;position:absolute;z-index:4;top:15px;bottom:15px;left:-22px;width:47px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='47' height='34' viewBox='0 0 47 34'%3E%3Cpath d='M40 9 C25 -1 8 2 7 14 C7 27 29 27 42 14' fill='none' stroke='%238d948f' stroke-width='5.5' stroke-linecap='round' opacity='.32'/%3E%3Cpath d='M40 8 C25 -2 8 3 7 13 C7 25 29 25 42 13' fill='none' stroke='%23fdfefc' stroke-width='4.1' stroke-linecap='round'/%3E%3Cpath d='M40 8 C25 -2 8 3 7 13 C7 25 29 25 42 13' fill='none' stroke='%23d3d8d5' stroke-width='.65' stroke-linecap='round'/%3E%3C/svg%3E");background-position:center top;background-repeat:repeat-y;background-size:47px 34px;filter:drop-shadow(1px 1px 1px #7f807d55)}
+.bound-spread .bound-sheet-left{left:5%;top:8%;transform:rotate(-10deg);z-index:1}
+.bound-spread .bound-sheet-right{right:5%;top:8%;transform:rotate(10deg);z-index:2}
+.bound-spread .bound-sheet-front{left:50%;top:1%;transform:translateX(-50%);z-index:3;width:54%}
+.bound-spread:hover .bound-sheet-front{box-shadow:1px 2px 0 #f5f3ef,16px 22px 26px #534b4229,19px 30px 50px #534b4218}
+@media(max-width:700px){.inside-studio-visual.bound-spread{height:clamp(340px,89vw,580px)}.bound-spread .bound-sheet{width:65%;padding:9px 9px 10px 30px}.bound-spread .bound-sheet-front{width:68%}.bound-spread .bound-sheet-left{left:0;top:7%;transform:rotate(-8deg)}.bound-spread .bound-sheet-right{right:0;top:7%;transform:rotate(8deg)}.bound-spread .bound-sheet::before{left:-15px;width:34px;background-size:34px 26px}}
+@media(prefers-reduced-motion:reduce){.bound-spread .bound-sheet{transition:none}}
 </style>
 </head>
 <body><a class="skip" href="#main">Skip to content</a>
