@@ -35,7 +35,10 @@ const product = {'@context':'https://schema.org','@type':'Product',name:'I Will 
     </div>
     <div class="look-stage approved-gallery-stage">
       <figure class="approved-feature">
-        <img src="/assets/look-inside/approved-spiral-journal.webp" width="1600" height="1130" loading="lazy" alt="Previously approved I Will Bloom spiral-bound journal pages in a cream studio setting" />
+        <div class="approved-book-interactive" aria-label="Three spiral-bound journal leaves with a selectable centre page">
+          <img class="approved-book-base" src="/assets/look-inside/approved-spiral-journal.webp" width="1600" height="1130" loading="lazy" alt="Three original I Will Bloom journal pages in the approved white spiral-bound studio arrangement" />
+          <img id="look-centre-page" class="approved-book-centre-page" src="/assets/look-inside/reflection.webp" alt="" aria-hidden="true" hidden />
+        </div>
         <figcaption>Inside I Will Bloom — selected original journal pages</figcaption>
       </figure>
       <div class="wonder-explainer">
@@ -181,6 +184,19 @@ const product = {'@context':'https://schema.org','@type':'Product',name:'I Will 
 .wonder-explainer p{font-size:15px;line-height:1.85;color:#536150;margin:0 auto 14px}
 .wonder-explainer .eyebrow{font-size:11px}
 .wonder-explainer .wonder-signoff{font:italic 22px/1.5 Forum,Georgia,serif;margin-top:23px;color:#47513e}
+
+/* Preserve the original approved spiral-bound three-page photo.
+   Update only the flat printable centre surface; never recreate the coils. */
+.inside-look .approved-book-interactive{position:relative;width:100%;aspect-ratio:1600/1130;overflow:hidden;isolation:isolate}
+.inside-look .approved-feature .approved-book-base{width:100%;height:100%;aspect-ratio:1600/1130;object-fit:contain}
+.inside-look .approved-feature .approved-book-centre-page{
+ position:absolute;z-index:2;display:block;
+ left:29.55%;top:14.6%;width:39.3%;height:77.4%;
+ aspect-ratio:auto;object-fit:fill;max-height:none;
+ border:0;border-radius:0;box-shadow:none;background:#fff;
+}
+.inside-look .approved-feature .approved-book-centre-page[hidden]{display:none}
+@media(max-width:600px){.inside-look .approved-feature .approved-book-centre-page{left:29.55%;top:14.6%;width:39.3%;height:77.4%}}
 </style>
 <script is:inline>
 (() => {
@@ -192,6 +208,7 @@ const product = {'@context':'https://schema.org','@type':'Product',name:'I Will 
   art:["Creative pages","Original I Will Bloom illustrated mushroom colouring page"],
   breathing:["Five-finger breathing","Original I Will Bloom breathing exercise page"]
  };
+ const centrePage=document.querySelector("#look-centre-page");
  const image=document.querySelector("#look-image");
  const caption=document.querySelector("#look-caption");
  const link=document.querySelector("#look-enlarge");
@@ -200,6 +217,8 @@ const product = {'@context':'https://schema.org','@type':'Product',name:'I Will 
    const key=button.dataset.look;
    if(!Object.prototype.hasOwnProperty.call(options,key))return;
    document.querySelectorAll("[data-look]").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
+   centrePage.src="/assets/look-inside/"+key+".webp";
+   centrePage.hidden=false;
    image.src="/assets/look-inside/"+key+".webp";
    image.alt=options[key][1];
    link.href=image.src;
