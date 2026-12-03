@@ -1,5 +1,6 @@
 ---
 import { indexable, site } from "../data/site.mjs";
+import AnalyticsConsent from "../components/AnalyticsConsent.astro";
 const organization = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -257,5 +258,6 @@ const organization = {
   <section class="section"><div class="container faq"><h2>Questions about the journal</h2><details><summary>Is this a medical journal?</summary><p>No. It offers guided reflection and practical space for everyday feelings. It does not provide medical advice or replace care from your healthcare team.</p></details><details><summary>Can I give it to someone I love?</summary><p>Yes. It is a thoughtful way to offer someone space for themselves, without expecting them to feel or respond in a particular way.</p></details><details><summary>Do I need to write every day?</summary><p>No. Start wherever you like, skip pages, or return when you feel ready. The journal works at your pace.</p></details><details><summary>Do you work with professionals and organisations?</summary><p>We welcome enquiries from healthcare professionals, charities and organisations. <a href="mailto:connect@iwillbloom.com">Contact Rachel</a> about the journal and bulk purchases.</p></details></div></section>
  </main>
  <footer><div class="container foot"><div><a class="logo" href="#home"><img class="brand-lotus" src="/assets/verified/brand-lotus-approved.png" alt="" width="45" height="36"/> I WILL BLOOM</a><small>© I Will Bloom. Emotional support, not medical advice.</small></div><div><a href="/journal/">The Journal</a><a href="/contactiwb/">Contact</a><a href="/for-healthcare-pros/">Professionals</a></div></div></footer>
+  <AnalyticsConsent />
 </body>
 </html>
