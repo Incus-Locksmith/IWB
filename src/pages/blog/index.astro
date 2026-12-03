@@ -1,0 +1,15 @@
+---
+import Base from "../../layouts/Base.astro";
+const stories=[
+{title:"Tamoxifen: when treatment continues after treatment",eyebrow:"Life after treatment",summary:"Surgery is over. Radiotherapy is finished. Then a daily tablet becomes part of the next chapter — and recovery can still feel very much underway.",link:"/blog/tamoxifen-still-recovering/"},
+{title:"Starting Tamoxifen: the months nobody quite prepares you for",eyebrow:"The things nobody tells you",summary:"Some people settle into hormone therapy easily; others discover new feelings or symptoms as time goes on. There is no single timeline.",link:"/blog/starting-tamoxifen/"},
+{title:"When everyone thinks you're better — but you're still recovering",eyebrow:"Life after cancer treatment",summary:"The appointments may become less frequent, but that doesn't mean everything immediately goes back to normal.",link:"/blog/still-recovering-after-treatment/"},
+{title:"When words feel difficult",eyebrow:"Gentle journalling",summary:"A few small ways to begin when a blank page feels like too much.",link:"/bloom-library/when-words-feel-difficult/"},
+{title:"A gift without expectations",eyebrow:"Supporting someone",summary:"What thoughtful support can look like when you don't know the right words.",link:"/bloom-library/a-gift-without-expectations/"},
+{title:"There's no right way to use a journal",eyebrow:"Gentle journalling",summary:"You can write, colour, skip a page or put it down. It's yours to use at your pace.",link:"/bloom-library/no-right-way-to-use-a-journal/"}
+];
+---
+<Base title="Journal & Stories" description="Honest reflections on life during and after cancer treatment, practical support and gentle journal ideas from I Will Bloom.">
+<section class="pageintro"><p class="eyebrow">I Will Bloom · Journal &amp; Stories</p><h1>The things we don't always talk about.</h1><p>Real-life reflections, gentle encouragement and small practical ideas for the days that don't come with instructions. Take what helps. Leave the rest.</p></section>
+<section class="container" style="padding-top:64px;padding-bottom:90px"><div class="resource-grid">{stories.map((story)=><article class="resource-card"><p class="eyebrow">{story.eyebrow}</p><h2 style="font:400 29px/1.2 Forum,Georgia,serif;margin:12px 0">{story.title}</h2><p style="font-size:15px;line-height:1.75;color:#596257">{story.summary}</p><a class="btn ghost" style="margin-top:auto;align-self:start" href={story.link}>Read the story →</a></article>)}</div><p style="margin:45px 0 0;color:#606b5e;line-height:1.8">These stories share perspectives and experiences, not medical advice. If you have concerns about treatment or symptoms, your healthcare team is the right place for individual guidance.</p></section>
+</Base>
