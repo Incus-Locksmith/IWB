@@ -42,7 +42,7 @@ const sections = [
       </div>
     </section>
     <div class="ideas-wrap">
-      <div class="load-intro"><span class="load-mark" aria-hidden="true">✦</span><strong>Load Lighteners</strong><span>Small changes. Less effort. A little more room for yourself.</span></div>
+      <div class="load-intro"><span class="load-mark" aria-hidden="true">✦</span><strong>Little things that help</strong><span>Small changes. Less effort. A little more room for yourself.</span></div>
       <p class="welcome">These are simple things I tried, loved or wished I'd known about: everyday food shortcuts, little hobbies and comforts. Some save a task; others simply make the day nicer. Take what works for you and leave the rest.</p>
       {sections.map(section => <section id={section.id} class="idea-section">
         <div class="section-head"><div><p class="eyebrow">{section.eyebrow}</p><h2>{section.title}</h2><p>{section.intro}</p></div><a href={section.id==="fridge" ? pinterest : section.id==="mind" ? "/journal/" : "/blog/"} class="section-more">{section.id==="fridge" ? "More food ideas on Pinterest ↗" : section.id==="mind" ? "Explore the journal →" : "Read our stories →"}</a></div>
